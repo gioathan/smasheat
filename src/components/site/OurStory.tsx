@@ -29,7 +29,7 @@ export function OurStory({
   const stats = [
     rating && { value: `${rating}★`, label: "Google score", accent: true },
     { value: "6", label: "Nights a week", accent: false },
-    { value: "7", label: "House dips", accent: true },
+    { value: "9", label: "House dips", accent: true },
   ].filter(Boolean) as { value: string; label: string; accent: boolean }[];
 
   return (

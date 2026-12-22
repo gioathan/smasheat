@@ -103,16 +103,36 @@ export async function updateMenuItem(
     .maybeSingle();
   if (!previous) return { error: "This item no longer exists." };
 
-  if (!(await categoryTakesPhoto(supabase, previous.category_id))) formData.delete("image");
+  const targetCategoryId = parsed.data.category_id;
+  const moving = targetCategoryId !== previous.category_id;
+
+  // The photo rule follows the category the item ends up in, not the one it
+  // came from: moving into Dips drops any uploaded photo.
+  const targetTakesPhoto = await categoryTakesPhoto(supabase, targetCategoryId);
+  if (!targetTakesPhoto) formData.delete("image");
   const { path: imagePath, error: uploadError } = await uploadImageIfPresent(supabase, formData);
   if (uploadError) return { error: uploadError };
 
-  const removePhoto = formData.get("remove_image") === "on";
+  const removePhoto = formData.get("remove_image") === "on" || !targetTakesPhoto;
+
+  // A moved item lands at the end of its new category.
+  let displayOrder: number | undefined;
+  if (moving) {
+    const { data: last } = await supabase
+      .from("menu_items")
+      .select("display_order")
+      .eq("category_id", targetCategoryId)
+      .order("display_order", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    displayOrder = (last?.display_order ?? -1) + 1;
+  }
 
   const { error } = await supabase
     .from("menu_items")
-    // category_id is deliberately left alone: an item never changes category.
     .update({
+      category_id: targetCategoryId,
+      ...(displayOrder !== undefined ? { display_order: displayOrder } : {}),
       name: parsed.data.name,
       description: parsed.data.description || null,
       price_cents: parsed.data.price_euros
@@ -195,6 +215,89 @@ export async function renameCategory(id: string, formData: FormData) {
     .update({ name, updated_at: new Date().toISOString() })
     .eq("id", id);
   if (error) throw error;
+  revalidatePath("/");
+  revalidatePath("/admin/menu");
+}
+
+function slugify(name: string): string {
+  const slug = name
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return slug || "category";
+}
+
+export async function createCategory(formData: FormData) {
+  const name = String(formData.get("name") ?? "").trim();
+  if (!name) return;
+
+  const supabase = await createClient();
+  const { data: existing, error: readError } = await supabase
+    .from("categories")
+    .select("slug, display_order");
+  if (readError) throw readError;
+
+  const taken = new Set((existing ?? []).map((c) => c.slug));
+  const base = slugify(name);
+  let slug = base;
+  for (let n = 2; taken.has(slug); n++) slug = `${base}-${n}`;
+
+  const displayOrder =
+    Math.max(-1, ...(existing ?? []).map((c) => c.display_order)) + 1;
+
+  const { error } = await supabase
+    .from("categories")
+    .insert({ name, slug, display_order: displayOrder });
+  if (error) throw error;
+
+  revalidatePath("/");
+  revalidatePath("/admin/menu");
+}
+
+export async function deleteCategory(id: string) {
+  const supabase = await createClient();
+
+  const { count, error: countError } = await supabase
+    .from("menu_items")
+    .select("id", { count: "exact", head: true })
+    .eq("category_id", id);
+  if (countError) throw countError;
+  if (count && count > 0) {
+    throw new Error(
+      "This category still has items. Move or delete them before deleting the category."
+    );
+  }
+
+  const { error } = await supabase.from("categories").delete().eq("id", id);
+  if (error) throw error;
+
+  revalidatePath("/");
+  revalidatePath("/admin/menu");
+}
+
+export async function moveCategory(id: string, direction: "up" | "down") {
+  const supabase = await createClient();
+  const { data: categories, error } = await supabase
+    .from("categories")
+    .select("id, display_order")
+    .order("display_order", { ascending: true });
+
+  if (error) throw error;
+
+  const index = categories.findIndex((c) => c.id === id);
+  const swapIndex = direction === "up" ? index - 1 : index + 1;
+  if (index === -1 || swapIndex < 0 || swapIndex >= categories.length) return;
+
+  const a = categories[index];
+  const b = categories[swapIndex];
+
+  await Promise.all([
+    supabase.from("categories").update({ display_order: b.display_order }).eq("id", a.id),
+    supabase.from("categories").update({ display_order: a.display_order }).eq("id", b.id),
+  ]);
+
   revalidatePath("/");
   revalidatePath("/admin/menu");
 }

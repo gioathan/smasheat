@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import type { MenuFormState } from "@/app/admin/(protected)/menu/actions";
 import type { Category, MenuItem } from "@/lib/data/menu";
@@ -8,17 +8,21 @@ import { shrinkImageField } from "@/lib/shrink-image";
 import { categoryAllowsPhoto, menuPhotoError } from "@/lib/validation/menu.schema";
 
 export function MenuItemForm({
+  categories,
   category,
   item,
   action,
   submitLabel,
 }: {
-  /** Fixed: an item is added to a category and never moves. */
+  /** All categories, for the category picker. */
+  categories: Category[];
+  /** The category the item starts in (its current one when editing). */
   category: Category;
   item?: MenuItem;
   action: (state: MenuFormState, formData: FormData) => Promise<MenuFormState>;
   submitLabel: string;
 }) {
+  const [categoryId, setCategoryId] = useState(category.id);
   const [state, formAction, pending] = useActionState(
     async (prevState: MenuFormState, formData: FormData) => {
       // Menu photos are small on the page, so shrink harder than the gallery.
@@ -30,14 +34,28 @@ export function MenuItemForm({
     undefined
   );
 
-  const allowsPhoto = categoryAllowsPhoto(category.slug);
+  const selected = categories.find((c) => c.id === categoryId) ?? category;
+  const allowsPhoto = categoryAllowsPhoto(selected.slug);
 
   return (
     <form action={formAction} className="max-w-lg space-y-4">
       <div>
-        <span className="text-sm font-medium text-ink-900">Category</span>
-        <p className="mt-1 text-sm text-ink-600">{category.name}</p>
-        <input type="hidden" name="category_id" value={category.id} />
+        <label htmlFor="category_id" className="text-sm font-medium text-ink-900">
+          Category
+        </label>
+        <select
+          id="category_id"
+          name="category_id"
+          value={categoryId}
+          onChange={(e) => setCategoryId(e.target.value)}
+          className="mt-1 w-full rounded-lg border border-ink-900/15 bg-white px-3 py-2 text-sm"
+        >
+          {categories.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.name}
+            </option>
+          ))}
+        </select>
       </div>
 
       <div>

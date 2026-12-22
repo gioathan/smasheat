@@ -13,20 +13,20 @@ export const brand = {
 export const story = {
   smash: {
     title: "The Smash",
-    body: "Every Smasheat patty starts as a ball of 100% beef that gets smashed thin on a blazing griddle. That hard press is the whole secret: a deep, caramelised crust, crispy lace around the edges and a juicy centre, finished with melting cheddar.",
-    overlayLabel: "All Beef · No Fillers",
+    body: "Every Smasheat patty starts as a ball of Black Angus beef from Argentina, sourced through our exclusive partnership with Devesa, smashed thin on a blazing griddle. That hard press is the whole secret: a deep, caramelised crust, crispy lace around the edges and a juicy centre, finished with melting cheddar.",
+    overlayLabel: "Black Angus · Devesa",
     bullets: [
       { label: "Cooked to order", sub: "Every patty hits the griddle only after you order." },
       { label: "House-made sauces", sub: "Our signature Smasheat sauce, plus a fiery BBQ option." },
     ],
   },
   table: {
-    title: "The Table",
-    body: "Loaded fries in the middle, dips all around, a burger in both hands. Smasheat is the late-night fix on Notara Street: grab a table, pick up on your way, or have it delivered through efood and Wolt.",
-    overlayLabel: "Kitchen Open Past Midnight",
+    title: "Born as a Ghost Kitchen",
+    body: "Smasheat started as a ghost kitchen — no dining room, no sign on the street, just a hot griddle and an obsession with doing one thing right. And honestly? We still are a ghost burger shop at heart: small, focused, and built entirely around the burger. Our beef is Black Angus from Argentina, sourced through an exclusive partnership with Devesa — chosen for its flavour, its fat, and the way it crisps on the flat-top. We smash every patty thin until the edges turn lacy and golden, because those crispy edges are our signature. Our passion is simple: crispy edges and unique burgers you won't find anywhere else in Patras. No shortcuts, no frozen patties — just fire, beef, and ideas we're proud to put our name on.",
+    overlayLabel: "Kitchen Open Till 23:30",
     bullets: [
       { label: "Six nights a week", sub: "Closed only on Mondays." },
-      { label: "Seven house-made dips", sub: "A different match for every fry." },
+      { label: "Nine house-made dips", sub: "A different match for every fry." },
     ],
   },
 };
@@ -44,7 +44,7 @@ export const marqueeItems = [
   "Cooked to order",
   "Buttermilk chicken burgers",
   "Fully loaded fries",
-  "Seven house dips",
+  "Nine house dips",
   "Notara 60, Patras",
 ];
 
@@ -53,7 +53,7 @@ export const menuCta = {
 };
 
 export const dipsNote =
-  "Seven dips made in-house — great on fries, great on a burger, and honestly fine eaten straight off a spoon. Not sure which one to pick? Just ask our crew.";
+  "Nine dips made in-house — great on fries, great on a burger, and honestly fine eaten straight off a spoon. Not sure which one to pick? Just ask our crew.";
 
 export const allergenDisclaimer =
   "Let our team know about any allergies before you order.";
