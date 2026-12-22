@@ -2,9 +2,9 @@ export const brand = {
   name: "Smasheat",
   tagline: "Hand-smashed burgers, made fresh in Patras",
   eyebrow: "Smash Burger Joint · Patras",
-  heroHeadlineLines: ["Griddle-Hot", "Smash Burgers", "Made In Patras."],
+  heroHeadlineLines: ["Welcome to the", "Smashing It", "World."],
   heroDescription:
-    "Full-fat beef, flattened straight onto a scorching flat-top until the edges turn crisp and lacy while the centre stays juicy. Piled with melted cheddar, crunchy pickles and our own Smasheat sauce.",
+    "Crispy edges. Soft buns. Crazy sauces. Burgers made with love, for your cravings. Black Angus beef, crisped on the griddle, tucked into soft buns with creamy cheddar and our Smasheat sauce. Dive into the world of Smasheat for more.",
   // Only used if Google has no price range for the place; normally it's live.
   priceRange: "€10–15",
   serviceTypes: "Dine in · Pickup · Delivery",
