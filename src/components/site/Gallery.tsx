@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { ArrowRight, Camera } from "lucide-react";
+import { localized } from "@/content/translations";
 import { useLanguage } from "./LanguageProvider";
 import type { BusinessInfo } from "@/lib/data/business-info";
 import type { GalleryImage } from "@/lib/data/gallery";
@@ -30,12 +31,15 @@ export function Gallery({
   images: (GalleryImage & { url: string })[];
   businessInfo: BusinessInfo | null;
 }) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const photos: Photo[] = FALLBACK_PHOTOS.map((fallback, i) => {
     const uploaded = images[i];
+    const alt = t.ui.galleryAlts[i] ?? fallback.alt;
+    const caption = t.ui.galleryCaptions[i] ?? fallback.caption;
+    const uploadedAlt = uploaded && localized(lang, uploaded.alt_text, uploaded.alt_text_el);
     return uploaded
-      ? { src: uploaded.url, alt: uploaded.alt_text ?? fallback.alt, caption: uploaded.alt_text ?? t.ui.galleryCaptions[i] ?? fallback.caption }
-      : { ...fallback, caption: t.ui.galleryCaptions[i] ?? fallback.caption };
+      ? { src: uploaded.url, alt: uploadedAlt ?? alt, caption: uploadedAlt ?? caption }
+      : { ...fallback, alt, caption };
   });
   const instagram = businessInfo?.instagram_url ?? null;
 

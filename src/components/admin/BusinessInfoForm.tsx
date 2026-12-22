@@ -12,6 +12,7 @@ const fields: {
 }[] = [
   { name: "phone", label: "Phone (e.g. +302610421000)" },
   { name: "address_line", label: "Address" },
+  { name: "address_line_el", label: "Address in Greek", hint: "Shown when the site is in Greek. Leave empty to show the English address." },
   { name: "google_maps_url", label: "Google Maps URL" },
   {
     name: "google_place_id",

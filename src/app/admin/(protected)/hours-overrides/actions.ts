@@ -9,6 +9,7 @@ export async function addHoursOverride(formData: FormData) {
   const openTime = String(formData.get("open_time") ?? "");
   const closeTime = String(formData.get("close_time") ?? "");
   const note = String(formData.get("note") ?? "");
+  const noteEl = String(formData.get("note_el") ?? "").trim();
 
   if (!date) return;
 
@@ -20,6 +21,7 @@ export async function addHoursOverride(formData: FormData) {
       open_time: isClosed ? null : openTime || null,
       close_time: isClosed ? null : closeTime || null,
       note: note || null,
+      note_el: noteEl || null,
     },
     { onConflict: "date" }
   );

@@ -50,7 +50,6 @@ const en = {
     showMore: (n: number) => `Show ${n} more`,
     houseMade: (n: number, name: string) => `${n} house-made ${name.toLowerCase()}`,
     close: "Close",
-    categoryNames: {} as Record<string, string>,
     googleReviewsCount: (count: number) => `${count} Google reviews`,
     onGoogle: "On Google",
     reviewUs: "Review us",
@@ -68,6 +67,13 @@ const en = {
       "Friday night on Notara",
       "Truffle fries",
       "The full spread",
+    ],
+    galleryAlts: [
+      "Hand holding a bitten smash burger with cheddar, pickles and sauce",
+      "Row of Smasheat burgers and loaded fries on branded wrapping paper",
+      "Friends sharing burgers and loaded fries at a wooden table",
+      "Fries covered in truffle mayo and chives next to a burger",
+      "Top-down spread of burgers and loaded fries on an orange table",
     ],
     address: "Address",
     callDirect: "Call direct",
@@ -105,6 +111,10 @@ const en = {
     mobileNav: "Mobile",
     skipToContent: "Skip to content",
     language: "Language",
+    photoViewer: "Photo viewer",
+    closePhotoViewer: "Close photo viewer",
+    previousPhoto: "Previous photo",
+    nextPhoto: "Next photo",
   },
 };
 
@@ -199,11 +209,6 @@ const el: SiteContent = {
     showMore: (n) => `Δες άλλα ${n}`,
     houseMade: (n, name) => `${n} δικά μας ${name.toLowerCase()}`,
     close: "Κλείσιμο",
-    categoryNames: {
-      "fried-chicken": "Τηγανητό Κοτόπουλο",
-      fries: "Πατάτες",
-      dips: "Dips",
-    },
     googleReviewsCount: (count) => `${count} κριτικές Google`,
     onGoogle: "Στην Google",
     reviewUs: "Γράψε κριτική",
@@ -220,6 +225,13 @@ const el: SiteContent = {
       "Παρασκευή βράδυ στη Νοταρά",
       "Πατάτες με τρούφα",
       "Όλο το τραπέζι",
+    ],
+    galleryAlts: [
+      "Χέρι που κρατά δαγκωμένο smash burger με τσένταρ, πίκλες και σάλτσα",
+      "Σειρά από burgers Smasheat και loaded πατάτες σε χαρτί περιτυλίγματος",
+      "Φίλοι μοιράζονται burgers και loaded πατάτες σε ξύλινο τραπέζι",
+      "Πατάτες με μαγιονέζα τρούφας και σχοινόπρασο δίπλα σε ένα burger",
+      "Burgers και loaded πατάτες από ψηλά, πάνω σε πορτοκαλί τραπέζι",
     ],
     address: "Διεύθυνση",
     callDirect: "Κάλεσέ μας",
@@ -257,10 +269,26 @@ const el: SiteContent = {
     mobileNav: "Πλοήγηση κινητού",
     skipToContent: "Μετάβαση στο περιεχόμενο",
     language: "Γλώσσα",
+    photoViewer: "Προβολή φωτογραφιών",
+    closePhotoViewer: "Κλείσιμο προβολής φωτογραφιών",
+    previousPhoto: "Προηγούμενη φωτογραφία",
+    nextPhoto: "Επόμενη φωτογραφία",
   },
 };
 
 export const content: Record<Lang, SiteContent> = { en, el };
+
+/**
+ * Picks the Greek version of a database text field when the site is in
+ * Greek and the Greek field is filled in; otherwise the English one.
+ */
+export function localized<T extends string | null | undefined>(
+  lang: Lang,
+  en: T,
+  el: string | null | undefined
+): T | string {
+  return lang === "el" && el?.trim() ? el : en;
+}
 
 const DAY_EL: Record<string, string> = {
   Sunday: "Κυριακή",

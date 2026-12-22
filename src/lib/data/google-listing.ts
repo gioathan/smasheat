@@ -8,6 +8,8 @@ export type GoogleReview = {
   text: string;
   /** Language code of the original review, only when it was translated. */
   translatedFrom: string | null;
+  /** The review as its author wrote it, when that wasn't English (e.g. Greek). */
+  originalText: string | null;
 };
 
 export type GoogleListing = {
@@ -77,6 +79,8 @@ function pickReviews(raw: ApiReview[] | undefined): GoogleReview[] {
         authorUrl: review.authorAttribution?.uri ?? null,
         text,
         translatedFrom: original && shown && original !== shown ? original : null,
+        originalText:
+          original && shown && original !== shown ? review.originalText?.text?.trim() || null : null,
       },
     ];
   });

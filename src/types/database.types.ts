@@ -1,4 +1,4 @@
-// Hand-written to match supabase/migrations/0001_init_schema.sql.
+// Hand-written to match supabase/migrations (0001 schema, plus 0005 and 0007 columns).
 // Regenerate with `npx supabase gen types typescript --linked` once the
 // project is linked to a live Supabase instance, and replace this file.
 //
@@ -16,6 +16,7 @@ export type Database = {
           id: string;
           slug: string;
           name: string;
+          name_el: string | null;
           display_order: number;
           created_at: string;
           updated_at: string;
@@ -34,6 +35,9 @@ export type Database = {
           description: string | null;
           price_cents: number | null;
           allergen_notes: string | null;
+          name_el: string | null;
+          description_el: string | null;
+          allergen_notes_el: string | null;
           image_path: string | null;
           is_available: boolean;
           display_order: number;
@@ -51,6 +55,7 @@ export type Database = {
           id: number;
           phone: string;
           address_line: string;
+          address_line_el: string | null;
           google_maps_url: string;
           google_review_url: string | null;
           google_place_id: string | null;
@@ -85,6 +90,7 @@ export type Database = {
           open_time: string | null;
           close_time: string | null;
           note: string | null;
+          note_el: string | null;
           created_at: string;
         };
         Insert: Partial<Database["smash_eat"]["Tables"]["hours_overrides"]["Row"]> & {
@@ -97,6 +103,7 @@ export type Database = {
           id: string;
           image_path: string;
           alt_text: string | null;
+          alt_text_el: string | null;
           display_order: number;
           created_at: string;
         };

@@ -65,11 +65,14 @@ export async function createMenuItem(
   const { error } = await supabase.from("menu_items").insert({
     category_id: parsed.data.category_id,
     name: parsed.data.name,
+    name_el: parsed.data.name_el || null,
     description: parsed.data.description || null,
+    description_el: parsed.data.description_el || null,
     price_cents: parsed.data.price_euros
       ? Math.round(Number(parsed.data.price_euros) * 100)
       : null,
     allergen_notes: parsed.data.allergen_notes || null,
+    allergen_notes_el: parsed.data.allergen_notes_el || null,
     is_available: parsed.data.is_available ?? false,
     display_order: (existing?.display_order ?? -1) + 1,
     ...(imagePath ? { image_path: imagePath } : {}),
@@ -134,11 +137,14 @@ export async function updateMenuItem(
       category_id: targetCategoryId,
       ...(displayOrder !== undefined ? { display_order: displayOrder } : {}),
       name: parsed.data.name,
+      name_el: parsed.data.name_el || null,
       description: parsed.data.description || null,
+      description_el: parsed.data.description_el || null,
       price_cents: parsed.data.price_euros
         ? Math.round(Number(parsed.data.price_euros) * 100)
         : null,
       allergen_notes: parsed.data.allergen_notes || null,
+      allergen_notes_el: parsed.data.allergen_notes_el || null,
       is_available: parsed.data.is_available ?? false,
       ...(imagePath ? { image_path: imagePath } : removePhoto ? { image_path: null } : {}),
       updated_at: new Date().toISOString(),
@@ -208,11 +214,12 @@ export async function moveMenuItem(
 
 export async function renameCategory(id: string, formData: FormData) {
   const name = String(formData.get("name") ?? "").trim();
+  const nameEl = String(formData.get("name_el") ?? "").trim();
   if (!name) return;
   const supabase = await createClient();
   const { error } = await supabase
     .from("categories")
-    .update({ name, updated_at: new Date().toISOString() })
+    .update({ name, name_el: nameEl || null, updated_at: new Date().toISOString() })
     .eq("id", id);
   if (error) throw error;
   revalidatePath("/");
@@ -231,6 +238,7 @@ function slugify(name: string): string {
 
 export async function createCategory(formData: FormData) {
   const name = String(formData.get("name") ?? "").trim();
+  const nameEl = String(formData.get("name_el") ?? "").trim();
   if (!name) return;
 
   const supabase = await createClient();
@@ -249,7 +257,7 @@ export async function createCategory(formData: FormData) {
 
   const { error } = await supabase
     .from("categories")
-    .insert({ name, slug, display_order: displayOrder });
+    .insert({ name, name_el: nameEl || null, slug, display_order: displayOrder });
   if (error) throw error;
 
   revalidatePath("/");

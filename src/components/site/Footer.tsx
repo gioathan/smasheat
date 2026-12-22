@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { ArrowUp, Camera, Phone } from "lucide-react";
 import { brand } from "@/content/story";
-import { localizeHours } from "@/content/translations";
+import { localized, localizeHours } from "@/content/translations";
 import { useLanguage } from "./LanguageProvider";
 import { formatPhoneDisplay, formatPhoneHref } from "@/lib/utils";
 import type { BusinessInfo } from "@/lib/data/business-info";
@@ -70,7 +70,7 @@ export function Footer({
           <h3 className={heading}>{t.ui.findUs}</h3>
           {businessInfo && (
             <a href="#visit" className="mt-3 block text-cream/80 hover:text-flame">
-              {businessInfo.address_line}
+              {localized(lang, businessInfo.address_line, businessInfo.address_line_el)}
             </a>
           )}
           {(businessInfo?.wolt_url || businessInfo?.efood_url) && (
@@ -123,7 +123,7 @@ export function Footer({
 
       <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 border-t border-white/10 px-5 py-6 text-sm text-cream/55 lg:px-12">
         <p>
-          © {new Date().getFullYear()} {brand.name} · {businessInfo?.address_line}
+          © {new Date().getFullYear()} {brand.name} · {businessInfo && localized(lang, businessInfo.address_line, businessInfo.address_line_el)}
         </p>
         <a
           href="#top"

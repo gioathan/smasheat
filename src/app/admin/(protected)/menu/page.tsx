@@ -22,11 +22,18 @@ export default async function AdminMenuPage() {
         <h1 className="font-display text-2xl font-bold text-ink-900">Menu</h1>
       </div>
 
-      <form action={createCategory} className="mt-6 flex items-center gap-2">
+      <form action={createCategory} className="mt-6 flex flex-wrap items-center gap-2">
         <input
           name="name"
           required
           placeholder="New category name"
+          aria-label="New category name (English)"
+          className="rounded-lg border border-ink-900/15 px-3 py-1.5 text-sm"
+        />
+        <input
+          name="name_el"
+          placeholder="Greek name (optional)"
+          aria-label="New category name (Greek)"
           className="rounded-lg border border-ink-900/15 px-3 py-1.5 text-sm"
         />
         <button
@@ -43,12 +50,20 @@ export default async function AdminMenuPage() {
             <div className="flex items-center justify-between gap-3">
               <form
                 action={renameCategory.bind(null, category.id)}
-                className="flex items-center gap-2"
+                className="flex flex-wrap items-center gap-2"
               >
                 <input
                   name="name"
                   defaultValue={category.name}
+                  aria-label="Category name (English)"
                   className="rounded-lg border border-ink-900/15 px-2 py-1 font-display font-bold text-ink-900"
+                />
+                <input
+                  name="name_el"
+                  defaultValue={category.name_el ?? ""}
+                  placeholder="Greek name"
+                  aria-label="Category name (Greek)"
+                  className="rounded-lg border border-ink-900/15 px-2 py-1 text-sm text-ink-900"
                 />
                 <button
                   type="submit"

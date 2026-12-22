@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { ArrowRight, MapPin, Phone } from "lucide-react";
 import { brand } from "@/content/story";
-import { localizeHours } from "@/content/translations";
+import { localized, localizeHours } from "@/content/translations";
 import { LanguageToggle, useLanguage } from "./LanguageProvider";
 import { formatPhoneDisplay, formatPhoneHref } from "@/lib/utils";
 import type { BusinessInfo } from "@/lib/data/business-info";
@@ -23,6 +23,9 @@ export function Header({
   hoursSummary: string;
 }) {
   const { lang, t } = useLanguage();
+  const address = businessInfo
+    ? localized(lang, businessInfo.address_line, businessInfo.address_line_el)
+    : "";
   return (
     <header
       id="site-header"
@@ -97,7 +100,7 @@ export function Header({
             <LanguageToggle tone="light" />
             <MobileMenu
             links={t.nav}
-            footnote={`${businessInfo?.address_line ?? ""} · ${localizeHours(hoursSummary, lang)}`}
+            footnote={`${address} · ${localizeHours(hoursSummary, lang)}`}
             phone={businessInfo?.phone ?? null}
             />
           </div>
@@ -106,7 +109,7 @@ export function Header({
           {businessInfo && (
             <span className="inline-flex min-w-0 items-center gap-1.5 truncate rounded-full bg-char px-3 py-1.5 font-label text-xs font-bold tracking-[0.04em] text-cream">
               <MapPin className="size-3.5 shrink-0 text-flame" />
-              <span className="truncate">{businessInfo.address_line}</span>
+              <span className="truncate">{address}</span>
             </span>
           )}
           <StatusPill weekly={weekly} overrides={overrides} fallback={hoursSummary} className="shrink-0" />

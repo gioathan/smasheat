@@ -11,6 +11,7 @@ export async function uploadGalleryImage(
 ): Promise<GalleryFormState> {
   const file = formData.get("image");
   const altText = String(formData.get("alt_text") ?? "");
+  const altTextEl = String(formData.get("alt_text_el") ?? "").trim();
 
   if (!(file instanceof File) || file.size === 0) {
     return { error: "Choose an image to upload." };
@@ -36,6 +37,7 @@ export async function uploadGalleryImage(
   const { error: insertError } = await supabase.from("gallery_images").insert({
     image_path: path,
     alt_text: altText || null,
+    alt_text_el: altTextEl || null,
     display_order: (existing?.display_order ?? -1) + 1,
   });
   if (insertError) return { error: insertError.message };
@@ -43,6 +45,20 @@ export async function uploadGalleryImage(
   revalidatePath("/");
   revalidatePath("/admin/gallery");
   return undefined;
+}
+
+/** Edits the English and Greek caption (also the photo's alt text) of an uploaded photo. */
+export async function updateGalleryCaption(id: string, formData: FormData) {
+  const altText = String(formData.get("alt_text") ?? "").trim();
+  const altTextEl = String(formData.get("alt_text_el") ?? "").trim();
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("gallery_images")
+    .update({ alt_text: altText || null, alt_text_el: altTextEl || null })
+    .eq("id", id);
+  if (error) throw error;
+  revalidatePath("/");
+  revalidatePath("/admin/gallery");
 }
 
 export async function deleteGalleryImage(id: string, imagePath: string) {

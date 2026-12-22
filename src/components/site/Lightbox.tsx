@@ -3,11 +3,13 @@
 /* eslint-disable @next/next/no-img-element */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useLanguage } from "./LanguageProvider";
 
 export type Photo = { src: string; alt: string; caption: string };
 
 /** Opens when any element with `data-photo-index` is clicked. */
 export function Lightbox({ photos }: { photos: Photo[] }) {
+  const { t } = useLanguage();
   const ref = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
   const touchX = useRef<number | null>(null);
@@ -34,7 +36,7 @@ export function Lightbox({ photos }: { photos: Photo[] }) {
   return (
     <dialog
       ref={ref}
-      aria-label="Photo viewer"
+      aria-label={t.ui.photoViewer}
       onClick={(e) => {
         if (e.target === ref.current) ref.current?.close();
       }}
@@ -67,7 +69,7 @@ export function Lightbox({ photos }: { photos: Photo[] }) {
 
       <button
         type="button"
-        aria-label="Close photo viewer"
+        aria-label={t.ui.closePhotoViewer}
         onClick={() => ref.current?.close()}
         className="fixed top-4 right-4 grid size-11 place-items-center rounded-lg bg-cream text-char hover:bg-flame hover:text-white"
       >
@@ -77,7 +79,7 @@ export function Lightbox({ photos }: { photos: Photo[] }) {
         <>
           <button
             type="button"
-            aria-label="Previous photo"
+            aria-label={t.ui.previousPhoto}
             onClick={() => go(-1)}
             className="fixed bottom-6 left-[calc(50%-3.5rem)] grid size-11 place-items-center rounded-lg bg-cream text-char hover:bg-flame hover:text-white sm:top-1/2 sm:bottom-auto sm:left-4 sm:-translate-y-1/2"
           >
@@ -85,7 +87,7 @@ export function Lightbox({ photos }: { photos: Photo[] }) {
           </button>
           <button
             type="button"
-            aria-label="Next photo"
+            aria-label={t.ui.nextPhoto}
             onClick={() => go(1)}
             className="fixed right-[calc(50%-3.5rem)] bottom-6 grid size-11 place-items-center rounded-lg bg-cream text-char hover:bg-flame hover:text-white sm:top-1/2 sm:right-4 sm:bottom-auto sm:-translate-y-1/2"
           >
