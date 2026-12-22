@@ -45,9 +45,10 @@
   --color-toast: #fbe9d2;
   --color-line: rgb(32 22 20 / 0.08);
 
-  --font-headline: var(--font-bebas), Impact, "Arial Narrow", sans-serif;
-  --font-label: var(--font-archivo-narrow), "Arial Narrow", sans-serif;
-  --font-copy: var(--font-dm-sans), system-ui, sans-serif;
+  /* Stacks built in app/layout.tsx: each Latin font, then its Greek look-alike. */
+  --font-headline: var(--font-headline-stack), Impact, "Arial Narrow", sans-serif;
+  --font-label: var(--font-label-stack), "Arial Narrow", sans-serif;
+  --font-copy: var(--font-copy-stack), system-ui, sans-serif;
 
   --shadow-pop: 0 6px 0 rgb(32 22 20 / 0.9);
   --shadow-pop-sm: 0 4px 0 rgb(32 22 20 / 0.9);

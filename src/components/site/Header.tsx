@@ -37,7 +37,8 @@ export function Header({
           <img src="/images/logo.avif" alt="" width={40} height={40} className="size-10 rounded-full" />
           <span className="grid leading-none">
             <span className="font-headline text-[1.7rem] tracking-[0.04em]">{brand.name}</span>
-            <span className="font-label text-[0.65rem] font-bold tracking-[0.12em] text-flame uppercase">
+            {/* Hidden on narrower desktops so the nav and buttons keep room. */}
+            <span className="hidden font-label text-[0.65rem] font-bold tracking-[0.12em] whitespace-nowrap text-flame uppercase xl:block">
               {t.brand.eyebrow}
             </span>
           </span>
@@ -86,22 +87,23 @@ export function Header({
 
       {/* Mobile: light two-row header */}
       <div className="border-b border-line bg-cream/90 backdrop-blur-md lg:hidden">
-        <div className="flex h-18 items-center justify-between px-4">
-          <a href="#top" className="flex items-center gap-3" aria-label={t.ui.backToTopAria}>
+        <div className="flex h-18 items-center justify-between gap-2 px-4">
+          <a href="#top" className="flex min-w-0 items-center gap-2 min-[360px]:gap-3" aria-label={t.ui.backToTopAria}>
             <img src="/images/logo.avif" alt="" width={40} height={40} className="size-10 rounded-full" />
             <span className="font-headline text-[1.7rem] leading-none tracking-[0.04em] text-char">
               {brand.name}
             </span>
-            <span className="rounded bg-flame px-1.5 py-0.5 font-label text-[0.6rem] font-bold tracking-[0.1em] text-white uppercase">
+            {/* No room for the badge beside the toggle on the narrowest phones. */}
+            <span className="hidden rounded bg-flame px-1.5 py-0.5 font-label text-[0.6rem] font-bold tracking-[0.1em] text-white uppercase min-[360px]:inline">
               {t.ui.patras}
             </span>
           </a>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <LanguageToggle tone="light" />
             <MobileMenu
-            links={t.nav}
-            footnote={`${address} · ${localizeHours(hoursSummary, lang)}`}
-            phone={businessInfo?.phone ?? null}
+              links={t.nav}
+              footnote={`${address} · ${localizeHours(hoursSummary, lang)}`}
+              phone={businessInfo?.phone ?? null}
             />
           </div>
         </div>
