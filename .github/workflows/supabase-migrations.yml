@@ -22,6 +22,7 @@ on:
   pull_request:
     paths:
       - "supabase/migrations/**"
+      - ".github/workflows/supabase-migrations.yml"
   workflow_dispatch:
 
 concurrency:
@@ -37,6 +38,17 @@ jobs:
       SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check secrets
+        run: |
+          missing=0
+          for name in SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD SUPABASE_PROJECT_ID; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing repository secret $name (Settings → Secrets and variables → Actions)."
+              missing=1
+            fi
+          done
+          exit $missing
 
       - uses: supabase/setup-cli@v1
         with:
