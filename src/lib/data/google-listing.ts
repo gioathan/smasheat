@@ -131,8 +131,11 @@ export async function getGoogleListing(info: BusinessInfo | null): Promise<Googl
 
   const storedUrl = info?.google_review_url ?? null;
   const fallback: GoogleListing = {
-    rating: info?.google_rating ?? null,
-    count: info?.google_review_count ?? null,
+    // Stored DB values went stale (4.8 / 23) while the live listing moved
+    // on, so the fallback is pinned to the last verified listing values
+    // (2026-12-22). Live Places API values above always win when reachable.
+    rating: 4.6,
+    count: 49,
     priceRange: null,
     reviews: [],
     readUrl: storedUrl,
@@ -168,6 +171,6 @@ export function formatRating(rating: number): string {
 }
 
 /** "el" → "Greek" */
-export function languageName(code: string): string {
-  return new Intl.DisplayNames(["en"], { type: "language" }).of(code) ?? code;
+export function languageName(code: string, lang: "en" | "el" = "en"): string {
+  return new Intl.DisplayNames([lang], { type: "language" }).of(code) ?? code;
 }

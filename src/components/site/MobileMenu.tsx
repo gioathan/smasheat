@@ -5,6 +5,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, Menu as MenuIcon, Phone, X } from "lucide-react";
 import { formatPhoneHref } from "@/lib/utils";
+import { useLanguage } from "./LanguageProvider";
 
 const noSubscribe = () => () => {};
 
@@ -17,6 +18,7 @@ export function MobileMenu({
   footnote: string;
   phone: string | null;
 }) {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   // The overlay is portalled to <body>: the header's backdrop blur would
   // otherwise trap a fixed overlay inside the header's own box.
@@ -40,7 +42,7 @@ export function MobileMenu({
       id="mobile-menu"
       role="dialog"
       aria-modal="true"
-      aria-label="Menu"
+      aria-label={t.ui.menu}
       inert={!open}
       className={`fixed inset-0 z-[80] flex flex-col bg-char bg-[radial-gradient(80%_50%_at_100%_0%,rgb(235_103_30/0.22),transparent_70%)] text-cream transition-[opacity,visibility] duration-300 lg:hidden ${
         open ? "visible opacity-100" : "invisible opacity-0"
@@ -54,14 +56,14 @@ export function MobileMenu({
         <button
           type="button"
           onClick={close}
-          aria-label="Close menu"
+          aria-label={t.ui.closeMenu}
           className="grid size-10 place-items-center rounded-full bg-flame text-white"
         >
           <X className="size-5" />
         </button>
       </div>
 
-      <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-5 pt-6">
+      <nav aria-label={t.ui.mobileNav} className="flex-1 overflow-y-auto px-5 pt-6">
         <ul>
           {links.map((link, i) => (
             <li
@@ -99,7 +101,7 @@ export function MobileMenu({
               href={formatPhoneHref(phone)}
               className="flex h-12 items-center justify-center gap-2 rounded-lg border border-white/20 font-label text-sm font-bold tracking-[0.06em] uppercase"
             >
-              <Phone className="size-4 text-flame" /> Call
+              <Phone className="size-4 text-flame" /> {t.ui.call}
             </a>
           )}
           <button
@@ -110,7 +112,7 @@ export function MobileMenu({
               phone ? "" : "col-span-2"
             }`}
           >
-            Order now <ArrowRight className="size-4" />
+            {t.ui.orderNow} <ArrowRight className="size-4" />
           </button>
         </div>
       </div>
@@ -123,7 +125,7 @@ export function MobileMenu({
         type="button"
         aria-expanded={open}
         aria-controls="mobile-menu"
-        aria-label="Open menu"
+        aria-label={t.ui.openMenu}
         onClick={() => setOpen(true)}
         className="grid size-10 place-items-center rounded-full bg-flame text-white shadow-pop-sm transition active:translate-y-0.5 active:shadow-none lg:hidden"
       >

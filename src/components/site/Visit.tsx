@@ -1,8 +1,10 @@
+"use client";
+
 import { ArrowRight, MapPin, Navigation, Phone, Store } from "lucide-react";
-import { sectionCopy } from "@/content/story";
+import { useLanguage } from "./LanguageProvider";
 import { formatPhoneDisplay, formatPhoneHref, formatTimeRange } from "@/lib/utils";
 import type { BusinessInfo, HoursOverride } from "@/lib/data/business-info";
-import type { HoursRow } from "@/lib/hours-summary";
+import { groupHolidayOverrides, type HoursRow } from "@/lib/hours-summary";
 import type { DateWindows, WeeklyWindows } from "@/lib/open-status";
 import { HoursTable } from "./HoursTable";
 import { SectionHeading } from "./SectionHeading";
@@ -23,6 +25,7 @@ export function Visit({
   overrideWindows: DateWindows;
   hoursSummary: string;
 }) {
+  const { lang, t } = useLanguage();
   if (!businessInfo) return null;
 
   const mapQuery = encodeURIComponent(`Smasheat, ${businessInfo.address_line}`);
@@ -30,24 +33,24 @@ export function Visit({
     businessInfo.wolt_url && {
       href: businessInfo.wolt_url,
       name: "Wolt",
-      kicker: "Wolt delivery",
+      kicker: t.ui.deliveryVia("Wolt"),
       kickerClass: "text-[#0079ad]",
       // Wolt's brand blue
       brandClass: "bg-[#009de0]",
-      title: "Order on Wolt",
-      body: "Order in the Wolt app or website.",
-      cta: "Open Wolt",
+      title: t.ui.orderOn("Wolt"),
+      body: t.ui.orderInApp("Wolt"),
+      cta: t.ui.openPlatform("Wolt"),
     },
     businessInfo.efood_url && {
       href: businessInfo.efood_url,
       name: "efood",
-      kicker: "efood delivery",
+      kicker: t.ui.deliveryVia("efood"),
       kickerClass: "text-[#c41a12]",
       // efood's brand red
       brandClass: "bg-[#e2231a]",
-      title: "Order on efood",
-      body: "Order in the efood app or website.",
-      cta: "Open efood",
+      title: t.ui.orderOn("efood"),
+      body: t.ui.orderInApp("efood"),
+      cta: t.ui.openPlatform("efood"),
     },
   ].filter(Boolean) as {
     href: string;
@@ -64,14 +67,14 @@ export function Visit({
     <section id="visit" aria-labelledby="visit-title" className="py-20 lg:py-28">
       <div className="mx-auto grid max-w-[1280px] items-start gap-6 px-5 lg:grid-cols-2 lg:px-12">
         <div data-reveal className="rounded-2xl border border-line bg-white p-6 sm:p-8">
-          <SectionHeading id="visit-title" copy={sectionCopy.visit} />
+          <SectionHeading id="visit-title" copy={t.sectionCopy.visit} />
 
           <dl className="mt-8 grid gap-6 sm:grid-cols-2">
             <div className="flex gap-3">
               <MapPin className="mt-0.5 size-5 shrink-0 text-flame" />
               <div>
                 <dt className="font-label text-xs font-bold tracking-[0.08em] text-char uppercase">
-                  Address
+                  {t.ui.address}
                 </dt>
                 <dd className="mt-1">
                   <a
@@ -89,7 +92,7 @@ export function Visit({
               <Phone className="mt-0.5 size-5 shrink-0 text-flame" />
               <div>
                 <dt className="font-label text-xs font-bold tracking-[0.08em] text-char uppercase">
-                  Call direct
+                  {t.ui.callDirect}
                 </dt>
                 <dd className="mt-1">
                   <a
@@ -106,7 +109,7 @@ export function Visit({
           <div className="mt-8 rounded-xl bg-toast/70 p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
               <h3 className="font-label text-base font-bold tracking-[0.04em] text-char uppercase">
-                Opening hours
+                {t.ui.openingHours}
               </h3>
               <StatusPill weekly={weekly} overrides={overrideWindows} fallback={hoursSummary} />
             </div>
@@ -117,27 +120,36 @@ export function Visit({
             {overrides.length > 0 && (
               <div className="mt-4 border-t border-line pt-3">
                 <h4 className="font-label text-xs font-bold tracking-[0.08em] text-flame-ink uppercase">
-                  Holiday &amp; special hours
+                  {t.ui.holidayHours}
                 </h4>
                 <ul className="mt-2 grid gap-2 text-sm">
-                  {overrides.map((o) => (
-                    <li key={o.id} className="flex items-start justify-between gap-4">
-                      <span>
-                        <span className="block font-semibold text-char">
-                          {new Date(o.date).toLocaleDateString("en-GB", {
-                            weekday: "short",
-                            day: "numeric",
-                            month: "short",
-                            timeZone: "UTC",
-                          })}
+                  {groupHolidayOverrides(overrides).map((o) => {
+                    const fmt = (iso: string, weekday: boolean) =>
+                      new Date(`${iso}T00:00:00Z`).toLocaleDateString(
+                        lang === "el" ? "el-GR" : "en-GB",
+                        {
+                          ...(weekday ? { weekday: "short" as const } : {}),
+                          day: "numeric",
+                          month: "short",
+                          timeZone: "UTC",
+                        }
+                      );
+                    // Consecutive days with the same hours collapse into
+                    // one range: "24 Dec – 26 Dec", "31 Dec – 5 Jan".
+                    const label =
+                      o.start === o.end ? fmt(o.start, true) : `${fmt(o.start, false)} – ${fmt(o.end, false)}`;
+                    return (
+                      <li key={o.start} className="flex items-start justify-between gap-4">
+                        <span>
+                          <span className="block font-semibold text-char">{label}</span>
+                          {o.note && <span className="text-char-soft">{o.note}</span>}
                         </span>
-                        {o.note && <span className="text-char-soft">{o.note}</span>}
-                      </span>
-                      <span className={o.is_closed ? "font-semibold text-red-700" : "text-char"}>
-                        {o.is_closed ? "Closed" : formatTimeRange(o.open_time, o.close_time)}
-                      </span>
-                    </li>
-                  ))}
+                        <span className={o.is_closed ? "font-semibold text-red-700" : "text-char"}>
+                          {o.is_closed ? t.ui.closed : formatTimeRange(o.open_time, o.close_time)}
+                        </span>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             )}
@@ -150,13 +162,13 @@ export function Visit({
               rel="noopener"
               className="flex h-12 items-center gap-2 rounded-lg bg-flame px-5 font-label text-sm font-bold tracking-[0.06em] text-white uppercase shadow-pop-sm transition hover:bg-flame-ink active:translate-y-0.5 active:shadow-none"
             >
-              <Navigation className="size-4" /> Get directions
+              <Navigation className="size-4" /> {t.ui.getDirections}
             </a>
             <a
               href={formatPhoneHref(businessInfo.phone)}
               className="flex h-12 items-center gap-2 rounded-lg bg-char px-5 font-label text-sm font-bold tracking-[0.06em] text-cream uppercase transition hover:bg-char-muted"
             >
-              <Phone className="size-4" /> Call to order
+              <Phone className="size-4" /> {t.ui.callToOrder}
             </a>
           </div>
         </div>
@@ -168,7 +180,7 @@ export function Visit({
             className="relative h-72 overflow-hidden rounded-2xl border border-line bg-toast sm:h-80"
           >
             <iframe
-              title={`Map showing Smasheat at ${businessInfo.address_line}`}
+              title={t.ui.mapTitle(businessInfo.address_line)}
               src={`https://maps.google.com/maps?q=${mapQuery}&z=16&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -204,7 +216,7 @@ export function Visit({
                       {c.name}
                     </span>
                     <span className="mt-1 font-label text-xs font-semibold text-white/85">
-                      Order delivery
+                      {t.ui.orderDelivery}
                     </span>
                   </span>
                   <ArrowRight className="size-5 shrink-0" />

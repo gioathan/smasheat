@@ -3,6 +3,8 @@
 import { useEffect, useRef } from "react";
 import { ArrowUpRight, Bike, ChevronRight, Phone, ShoppingBag, UtensilsCrossed, X } from "lucide-react";
 import { formatPhoneDisplay, formatPhoneHref } from "@/lib/utils";
+import { localizeHours } from "@/content/translations";
+import { useLanguage } from "./LanguageProvider";
 
 type Option = {
   href: string;
@@ -25,6 +27,7 @@ export function OrderDialog({
   efoodUrl: string | null;
   hoursSummary: string;
 }) {
+  const { lang, t } = useLanguage();
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -44,28 +47,28 @@ export function OrderDialog({
     efoodUrl && {
       href: efoodUrl,
       icon: Bike,
-      title: "Delivery via efood",
-      detail: "Order in the efood app or website",
+      title: t.ui.deliveryViaTitle("efood"),
+      detail: t.ui.orderInAppDetail("efood"),
       external: true,
     },
     woltUrl && {
       href: woltUrl,
       icon: ShoppingBag,
-      title: "Delivery via Wolt",
-      detail: "Order in the Wolt app or website",
+      title: t.ui.deliveryViaTitle("Wolt"),
+      detail: t.ui.orderInAppDetail("Wolt"),
       external: true,
     },
     {
       href: formatPhoneHref(phone),
       icon: Phone,
-      title: "Call for pickup",
+      title: t.ui.callForPickup,
       detail: formatPhoneDisplay(phone),
       external: false,
     },
     {
       href: "#visit",
       icon: UtensilsCrossed,
-      title: "Dine in",
+      title: t.ui.dineIn,
       detail: address,
       external: false,
     },
@@ -84,16 +87,16 @@ export function OrderDialog({
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="font-label text-xs font-bold tracking-[0.08em] text-flame-ink uppercase">
-              Order Smasheat
+              {t.ui.orderSmasheat}
             </p>
             <h2 id="order-title" className="mt-1 font-headline text-4xl leading-none text-char">
-              How do you want it tonight?
+              {t.ui.howDoYouWantIt}
             </h2>
           </div>
           <button
             type="button"
             onClick={close}
-            aria-label="Close"
+            aria-label={t.ui.close}
             className="grid size-10 shrink-0 place-items-center rounded-lg border-2 border-char text-char transition-colors hover:bg-char hover:text-cream"
           >
             <X className="size-5" />
@@ -129,7 +132,7 @@ export function OrderDialog({
           ))}
         </ul>
 
-        <p className="mt-5 text-center text-sm text-char-soft">Open {hoursSummary}</p>
+        <p className="mt-5 text-center text-sm text-char-soft">{t.ui.openSummary(localizeHours(hoursSummary, lang))}</p>
       </div>
     </dialog>
   );

@@ -1,5 +1,7 @@
+"use client";
+
 import { ArrowUpRight, Quote, Star } from "lucide-react";
-import { sectionCopy } from "@/content/story";
+import { useLanguage } from "./LanguageProvider";
 import { languageName, type GoogleListing } from "@/lib/data/google-listing";
 import { RatingCount } from "./RatingCount";
 import { SectionHeading } from "./SectionHeading";
@@ -25,13 +27,14 @@ function Stars({ className = "" }: { className?: string }) {
 }
 
 export function Reviews({ google }: { google: GoogleListing }) {
+  const { lang, t } = useLanguage();
   const { rating, count, reviews, readUrl, writeUrl } = google;
 
   return (
     <section id="reviews" aria-labelledby="reviews-title" className="py-20 lg:py-28">
       <div className="mx-auto max-w-[1280px] px-5 lg:px-12">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading id="reviews-title" copy={sectionCopy.reviews} />
+          <SectionHeading id="reviews-title" copy={t.sectionCopy.reviews} />
 
           <div data-reveal className="flex flex-wrap items-center gap-4">
             {rating != null && (
@@ -40,7 +43,7 @@ export function Reviews({ google }: { google: GoogleListing }) {
                 <span className="grid gap-1">
                   <Stars />
                   <span className="font-label text-xs font-bold tracking-[0.06em] text-char-soft uppercase">
-                    {count != null ? `${count} Google reviews` : "On Google"}
+                    {count != null ? t.ui.googleReviewsCount(count) : t.ui.onGoogle}
                   </span>
                 </span>
               </div>
@@ -52,7 +55,7 @@ export function Reviews({ google }: { google: GoogleListing }) {
                 rel="noopener"
                 className="flex h-10 items-center gap-2 rounded-lg border-2 border-char px-4 font-label text-sm font-bold tracking-[0.06em] text-char uppercase transition-colors hover:bg-char hover:text-cream"
               >
-                Review us <ArrowUpRight className="size-4" />
+                {t.ui.reviewUs} <ArrowUpRight className="size-4" />
               </a>
             )}
           </div>
@@ -110,8 +113,8 @@ export function Reviews({ google }: { google: GoogleListing }) {
                     )}
                     <span className="text-xs text-char-soft">
                       {review.translatedFrom
-                        ? `Google review, translated from ${languageName(review.translatedFrom)}`
-                        : "Google review"}
+                        ? t.ui.googleReviewTranslated(languageName(review.translatedFrom, lang))
+                        : t.ui.googleReview}
                     </span>
                   </span>
                 </div>
@@ -128,7 +131,7 @@ export function Reviews({ google }: { google: GoogleListing }) {
             rel="noopener"
             className="mt-6 inline-flex items-center gap-1.5 font-label text-sm font-bold tracking-[0.06em] text-flame-ink uppercase hover:underline"
           >
-            Read all reviews on Google <ArrowUpRight className="size-4" />
+            {t.ui.readAllReviews} <ArrowUpRight className="size-4" />
           </a>
         )}
       </div>

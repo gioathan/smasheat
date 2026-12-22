@@ -8,7 +8,6 @@ import { useEffect } from "react";
  *   (children of a `data-reveal-group` get a staggered delay);
  * - the header hides while scrolling down and returns when scrolling up;
  * - the nav link for the section in view gets `aria-current`;
- * - the mobile order bar shows once the hero has scrolled away.
  */
 export function ScrollEffects() {
   useEffect(() => {
@@ -77,15 +76,6 @@ export function ScrollEffects() {
       cleanups.push(() => spy.disconnect());
     }
 
-    const hero = document.getElementById("top");
-    const orderBar = document.getElementById("order-bar");
-    if (hero && orderBar) {
-      const barObserver = new IntersectionObserver(([entry]) => {
-        orderBar.toggleAttribute("data-visible", !entry.isIntersecting);
-      });
-      barObserver.observe(hero);
-      cleanups.push(() => barObserver.disconnect());
-    }
 
     return () => cleanups.forEach((fn) => fn());
   }, []);

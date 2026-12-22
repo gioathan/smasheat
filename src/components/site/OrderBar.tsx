@@ -1,12 +1,16 @@
+"use client";
+
 import { ArrowRight, Phone } from "lucide-react";
 import { formatPhoneDisplay, formatPhoneHref } from "@/lib/utils";
+import { useLanguage } from "./LanguageProvider";
 
-/** Mobile-only bar pinned to the bottom once the hero has scrolled away. */
+/** Mobile-only sticky order bar pinned to the bottom of the viewport. */
 export function OrderBar({ phone }: { phone: string }) {
+  const { t } = useLanguage();
   return (
     <div
       id="order-bar"
-      className="fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 grid translate-y-[calc(100%+2rem)] grid-cols-[1fr_1.3fr] gap-2 rounded-xl bg-char/95 p-1.5 shadow-float backdrop-blur-md transition-transform duration-500 data-[visible]:translate-y-0 lg:hidden"
+      className="fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 grid grid-cols-[1fr_1.3fr] gap-2 rounded-xl bg-char/95 p-1.5 shadow-float backdrop-blur-md lg:hidden"
     >
       <a
         href={formatPhoneHref(phone)}
@@ -20,7 +24,7 @@ export function OrderBar({ phone }: { phone: string }) {
         data-order-trigger
         className="flex h-12 items-center justify-center gap-2 rounded-lg bg-flame font-label text-sm font-bold tracking-[0.06em] text-white uppercase"
       >
-        Order now <ArrowRight className="size-4" />
+        {t.ui.orderNow} <ArrowRight className="size-4" />
       </button>
     </div>
   );

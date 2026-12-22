@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { computeOpenStatus, type DateWindows, type WeeklyWindows } from "@/lib/open-status";
+import { localizeHours } from "@/content/translations";
+import { useLanguage } from "./LanguageProvider";
 
 const TONES = {
   // On the dark header bar and footer.
@@ -30,14 +32,15 @@ export function StatusPill({
   tone?: keyof typeof TONES;
   className?: string;
 }) {
+  const { lang } = useLanguage();
   const [status, setStatus] = useState<{ open: boolean; text: string } | null>(null);
 
   useEffect(() => {
-    const update = () => setStatus(computeOpenStatus(weekly, overrides));
+    const update = () => setStatus(computeOpenStatus(weekly, overrides, new Date(), lang));
     update();
     const id = window.setInterval(update, 60_000);
     return () => window.clearInterval(id);
-  }, [weekly, overrides]);
+  }, [weekly, overrides, lang]);
 
   const open = status?.open ?? false;
   const colors = TONES[tone];
@@ -57,7 +60,7 @@ export function StatusPill({
           className={`relative inline-flex size-2 rounded-full ${open ? "bg-emerald-500" : "bg-current opacity-50"}`}
         />
       </span>
-      {status?.text ?? fallback}
+      {status?.text ?? localizeHours(fallback, lang)}
     </span>
   );
 }
