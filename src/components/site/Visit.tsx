@@ -4,7 +4,7 @@ import { ArrowRight, MapPin, Navigation, Phone, Store } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import { formatPhoneDisplay, formatPhoneHref, formatTimeRange } from "@/lib/utils";
 import type { BusinessInfo, HoursOverride } from "@/lib/data/business-info";
-import type { HoursRow } from "@/lib/hours-summary";
+import { groupHolidayOverrides, type HoursRow } from "@/lib/hours-summary";
 import type { DateWindows, WeeklyWindows } from "@/lib/open-status";
 import { HoursTable } from "./HoursTable";
 import { SectionHeading } from "./SectionHeading";
@@ -123,24 +123,33 @@ export function Visit({
                   {t.ui.holidayHours}
                 </h4>
                 <ul className="mt-2 grid gap-2 text-sm">
-                  {overrides.map((o) => (
-                    <li key={o.id} className="flex items-start justify-between gap-4">
-                      <span>
-                        <span className="block font-semibold text-char">
-                          {new Date(o.date).toLocaleDateString(lang === "el" ? "el-GR" : "en-GB", {
-                            weekday: "short",
-                            day: "numeric",
-                            month: "short",
-                            timeZone: "UTC",
-                          })}
+                  {groupHolidayOverrides(overrides).map((o) => {
+                    const fmt = (iso: string, weekday: boolean) =>
+                      new Date(`${iso}T00:00:00Z`).toLocaleDateString(
+                        lang === "el" ? "el-GR" : "en-GB",
+                        {
+                          ...(weekday ? { weekday: "short" as const } : {}),
+                          day: "numeric",
+                          month: "short",
+                          timeZone: "UTC",
+                        }
+                      );
+                    // Consecutive days with the same hours collapse into
+                    // one range: "24 Dec – 26 Dec", "31 Dec – 5 Jan".
+                    const label =
+                      o.start === o.end ? fmt(o.start, true) : `${fmt(o.start, false)} – ${fmt(o.end, false)}`;
+                    return (
+                      <li key={o.start} className="flex items-start justify-between gap-4">
+                        <span>
+                          <span className="block font-semibold text-char">{label}</span>
+                          {o.note && <span className="text-char-soft">{o.note}</span>}
                         </span>
-                        {o.note && <span className="text-char-soft">{o.note}</span>}
-                      </span>
-                      <span className={o.is_closed ? "font-semibold text-red-700" : "text-char"}>
-                        {o.is_closed ? t.ui.closed : formatTimeRange(o.open_time, o.close_time)}
-                      </span>
-                    </li>
-                  ))}
+                        <span className={o.is_closed ? "font-semibold text-red-700" : "text-char"}>
+                          {o.is_closed ? t.ui.closed : formatTimeRange(o.open_time, o.close_time)}
+                        </span>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             )}

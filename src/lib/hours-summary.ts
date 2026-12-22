@@ -87,6 +87,55 @@ export function summarizeHours(hours: BusinessHour[]): {
   return { open: `${days} · ${times}`, closed };
 }
 
+export type HolidayRange = {
+  /** First date of the run, ISO `YYYY-MM-DD`. */
+  start: string;
+  /** Last date of the run (== start for a single day). */
+  end: string;
+  is_closed: boolean;
+  open_time: string | null;
+  close_time: string | null;
+  note: string | null;
+};
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const dateMs = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
+
+/**
+ * Holiday overrides with consecutive calendar days that share the same
+ * status, hours and note merged into one range, so a closure reads
+ * "24 Dec – 26 Dec · Closed" instead of one row per day. Single days
+ * and runs broken by a different status/hours/note stay separate.
+ */
+export function groupHolidayOverrides(overrides: HoursOverride[]): HolidayRange[] {
+  const sorted = [...overrides].sort((a, b) => a.date.localeCompare(b.date));
+  const ranges: HolidayRange[] = [];
+  for (const o of sorted) {
+    const last = ranges[ranges.length - 1];
+    const consecutive = last != null && dateMs(o.date) - dateMs(last.end) === DAY_MS;
+    const sameHours =
+      last != null &&
+      last.is_closed === o.is_closed &&
+      last.open_time === o.open_time &&
+      last.close_time === o.close_time &&
+      (last.note ?? null) === (o.note ?? null);
+    if (last && consecutive && sameHours) {
+      last.end = o.date;
+    } else if (!last || o.date !== last.end) {
+      // Skip a duplicate date rather than starting a second row for it.
+      ranges.push({
+        start: o.date,
+        end: o.date,
+        is_closed: o.is_closed,
+        open_time: o.open_time,
+        close_time: o.close_time,
+        note: o.note,
+      });
+    }
+  }
+  return ranges;
+}
+
 /**
  * An open window as minutes since midnight: `[open, close]`, where a close
  * at or before the open time means it runs past midnight (00:00 → 1440).

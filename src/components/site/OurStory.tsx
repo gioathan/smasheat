@@ -50,19 +50,32 @@ export function OurStory({
           </p>
         </div>
 
-        <div data-reveal-group className="mt-12 grid items-start gap-6 lg:grid-cols-3">
-          <article data-reveal className="rounded-2xl border border-line bg-white p-8 lg:self-center">
+        {/*
+          Desktop: three stretched columns sharing subgrid rows
+          (header / title / body / bottom box) so both story cards line
+          up row-by-row no matter how long each text is — EN or EL.
+          The body row absorbs the length difference, keeping the
+          bullets/stats boxes on the same baseline. Mobile stacks.
+        */}
+        <div
+          data-reveal-group
+          className="mt-12 grid items-stretch gap-6 lg:grid-cols-3 lg:grid-rows-[auto_auto_1fr_auto] lg:gap-y-5"
+        >
+          <article
+            data-reveal
+            className="flex h-full flex-col rounded-2xl border border-line bg-white p-8 lg:row-span-4 lg:grid lg:grid-rows-subgrid"
+          >
             <div className="flex items-start justify-between gap-4">
               <span className="font-headline text-6xl leading-none text-flame">01</span>
               <span className="pt-2 text-right font-label text-xs font-bold tracking-[0.08em] text-char-soft uppercase">
                 {story.smash.overlayLabel}
               </span>
             </div>
-            <h3 className="mt-5 font-headline text-4xl leading-none tracking-[0.02em] text-char">
+            <h3 className="mt-5 font-headline text-4xl leading-none tracking-[0.02em] text-char lg:mt-0">
               {story.smash.title}
             </h3>
-            <p className="mt-4 leading-relaxed text-char-soft">{story.smash.body}</p>
-            <ul className="mt-6 grid gap-3 rounded-xl bg-toast/70 p-4">
+            <p className="mt-4 leading-relaxed text-char-soft lg:mt-0">{story.smash.body}</p>
+            <ul className="mt-6 grid content-center gap-3 rounded-xl bg-toast/70 p-4 lg:mt-0">
               {story.smash.bullets.map((bullet) => (
                 <li key={bullet.label} className="flex gap-2.5">
                   <Check className="mt-0.5 size-4 shrink-0 text-flame" strokeWidth={3} />
@@ -77,11 +90,11 @@ export function OurStory({
             </ul>
           </article>
 
-          <div data-reveal className="grid grid-cols-2 gap-6 lg:grid-cols-1">
+          <div data-reveal className="grid h-full grid-cols-2 gap-6 lg:row-span-4 lg:grid-cols-1 lg:grid-rows-2">
             {photos.map((photo) => (
               <figure
                 key={photo.src}
-                className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-toast sm:aspect-[390/256]"
+                className="group relative aspect-[4/5] min-h-0 overflow-hidden rounded-2xl bg-toast sm:aspect-[390/256] lg:aspect-auto lg:h-full"
               >
                 <img
                   src={photo.src}
@@ -100,7 +113,7 @@ export function OurStory({
 
           <article
             data-reveal
-            className="rounded-2xl bg-char p-8 text-cream shadow-float lg:self-center"
+            className="flex h-full flex-col rounded-2xl bg-char p-8 text-cream shadow-float lg:row-span-4 lg:grid lg:grid-rows-subgrid"
           >
             <div className="flex items-start justify-between gap-4">
               <span className="font-headline text-6xl leading-none text-flame">02</span>
@@ -108,11 +121,11 @@ export function OurStory({
                 {story.table.overlayLabel}
               </span>
             </div>
-            <h3 className="mt-5 font-headline text-4xl leading-none tracking-[0.02em]">
+            <h3 className="mt-5 font-headline text-4xl leading-none tracking-[0.02em] lg:mt-0">
               {story.table.title}
             </h3>
-            <p className="mt-4 leading-relaxed text-cream/75">{story.table.body}</p>
-            <dl className="mt-6 grid grid-cols-3 gap-2 rounded-xl bg-white/5 p-4 text-center">
+            <p className="mt-4 leading-relaxed text-cream/75 lg:mt-0">{story.table.body}</p>
+            <dl className="mt-6 grid grid-cols-3 content-center gap-2 rounded-xl bg-white/5 p-4 text-center lg:mt-0">
               {stats.map((stat) => (
                 <div key={stat.label}>
                   <dt className="sr-only">{stat.label}</dt>
