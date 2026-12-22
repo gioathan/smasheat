@@ -11,7 +11,11 @@ export function Menu({ categories }: { categories: Category[] }) {
   const groups: MenuGroup[] = categories.map((category) => ({
     id: category.slug,
     name: category.name,
-    chips: category.menu_items.every((item) => item.price_cents == null),
+    // Only the dips get the name-only chips treatment (with the dips note);
+    // a new priceless category renders as regular cards.
+    chips:
+      category.slug === "dips" &&
+      category.menu_items.every((item) => item.price_cents == null),
     items: category.menu_items.map((item) => ({
       id: item.id,
       name: item.name,

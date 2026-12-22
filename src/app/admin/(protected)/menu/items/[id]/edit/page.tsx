@@ -18,6 +18,7 @@ export default async function EditMenuItemPage(
       <h1 className="font-display text-2xl font-bold text-ink-900">Edit menu item</h1>
       <div className="mt-6">
         <MenuItemForm
+          categories={categories}
           category={category}
           item={item}
           action={updateMenuItem.bind(null, id)}

@@ -92,7 +92,7 @@ export function Gallery({
                   Follow along on Instagram
                 </strong>
                 <span className="hidden max-w-[16rem] text-sm text-cream/65 sm:block">
-                  Specials, drops and late-night menu news
+                  Specials, drops and menu news
                 </span>
                 <span className="flex items-center gap-1 font-label text-xs font-bold tracking-[0.08em] text-flame uppercase">
                   {instagramHandle(instagram)} <ArrowRight className="size-3.5" />

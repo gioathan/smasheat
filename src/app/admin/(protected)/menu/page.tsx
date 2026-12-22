@@ -2,7 +2,10 @@ import Link from "next/link";
 import { getMenu } from "@/lib/data/menu";
 import { formatPrice } from "@/lib/utils";
 import {
+  createCategory,
+  deleteCategory,
   deleteMenuItem,
+  moveCategory,
   moveMenuItem,
   renameCategory,
   toggleAvailability,
@@ -19,8 +22,23 @@ export default async function AdminMenuPage() {
         <h1 className="font-display text-2xl font-bold text-ink-900">Menu</h1>
       </div>
 
+      <form action={createCategory} className="mt-6 flex items-center gap-2">
+        <input
+          name="name"
+          required
+          placeholder="New category name"
+          className="rounded-lg border border-ink-900/15 px-3 py-1.5 text-sm"
+        />
+        <button
+          type="submit"
+          className="rounded-full bg-brand-500 px-4 py-1.5 text-sm font-semibold text-white hover:bg-brand-600"
+        >
+          + Add category
+        </button>
+      </form>
+
       <div className="mt-6 space-y-10">
-        {categories.map((category) => (
+        {categories.map((category, ci) => (
           <div key={category.id}>
             <div className="flex items-center justify-between gap-3">
               <form
@@ -39,6 +57,38 @@ export default async function AdminMenuPage() {
                   Save name
                 </button>
               </form>
+              <div className="flex items-center gap-1">
+                <form action={moveCategory.bind(null, category.id, "up")}>
+                  <button
+                    type="submit"
+                    disabled={ci === 0}
+                    aria-label={`Move ${category.name} up`}
+                    className="rounded px-2 py-1 text-ink-600 hover:bg-ink-900/5 disabled:opacity-30"
+                  >
+                    ↑
+                  </button>
+                </form>
+                <form action={moveCategory.bind(null, category.id, "down")}>
+                  <button
+                    type="submit"
+                    disabled={ci === categories.length - 1}
+                    aria-label={`Move ${category.name} down`}
+                    className="rounded px-2 py-1 text-ink-600 hover:bg-ink-900/5 disabled:opacity-30"
+                  >
+                    ↓
+                  </button>
+                </form>
+                {category.menu_items.length === 0 && (
+                  <form action={deleteCategory.bind(null, category.id)}>
+                    <button
+                      type="submit"
+                      className="rounded px-2 py-1 text-sm font-medium text-ink-600 hover:text-red-600"
+                    >
+                      Delete category
+                    </button>
+                  </form>
+                )}
+              </div>
               <Link
                 href={`/admin/menu/items/new?category=${category.id}`}
                 className="rounded-full bg-brand-500 px-4 py-1.5 text-sm font-semibold text-white hover:bg-brand-600"

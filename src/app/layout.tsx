@@ -22,7 +22,7 @@ const copyFont = DM_Sans({
 export const metadata: Metadata = {
   title: "Smasheat · Smash Burgers in Patras · Notara 60",
   description:
-    "Smasheat is the smash burger house of Patras. 100% beef patties smashed to order, buttermilk fried chicken burgers, loaded fries and seven house dips. Notara 60 · Tue–Sun 17:00–00:00.",
+    "Smasheat is the smash burger house of Patras. 100% beef patties smashed to order, buttermilk fried chicken burgers, loaded fries and nine house dips. Notara 60 · Tue–Sun 14:00–23:30.",
 };
 
 export const viewport: Viewport = {

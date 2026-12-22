@@ -22,6 +22,7 @@ export default async function NewMenuItemPage(
       <h1 className="font-display text-2xl font-bold text-ink-900">Add menu item</h1>
       <div className="mt-6">
         <MenuItemForm
+          categories={categories}
           category={category}
           action={createMenuItem}
           submitLabel="Add item"
