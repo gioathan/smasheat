@@ -33,7 +33,7 @@ export function Header({
     >
       {/* Desktop: floating dark bar */}
       <div className="mx-auto mt-4 hidden h-20 max-w-[1232px] items-center justify-between gap-4 rounded-2xl bg-char/95 px-6 text-cream shadow-float backdrop-blur-md lg:mx-6 lg:flex xl:mx-auto">
-        <a href="#top" className="flex items-center gap-3" aria-label={t.ui.backToTopAria}>
+        <a href="#top" className="flex shrink-0 items-center gap-3" aria-label={t.ui.backToTopAria}>
           <img src="/images/logo.avif" alt="" width={40} height={40} className="size-10 rounded-full" />
           <span className="grid leading-none">
             <span className="font-headline text-[1.7rem] tracking-[0.04em]">{brand.name}</span>
@@ -43,10 +43,6 @@ export function Header({
             </span>
           </span>
         </a>
-
-        <span className="hidden 2xl:block">
-          <StatusPill weekly={weekly} overrides={overrides} fallback={hoursSummary} tone="dark" />
-        </span>
 
         <nav aria-label={t.ui.primaryNav}>
           <ul className="flex items-center gap-1">
@@ -64,7 +60,13 @@ export function Header({
           </ul>
         </nav>
 
-        <div className="flex items-center gap-3">
+        {/*
+          No open/closed pill here: the bar is capped at 1232px and there is
+          no room for it beside the phone, toggle and order button (it
+          overlapped them). Open/closed shows in the mobile header, the
+          Visit section and the footer.
+        */}
+        <div className="flex shrink-0 items-center gap-3">
           {businessInfo && (
             <a
               href={formatPhoneHref(businessInfo.phone)}
