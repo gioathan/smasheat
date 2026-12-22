@@ -73,7 +73,7 @@ export function computeOpenStatus(
       const when = el
         ? k === 1
           ? "αύριο"
-          : DAY_NAMES_EL[(day + k) % 7]
+          : `την ${DAY_NAMES_EL[(day + k) % 7]}`
         : k === 1
           ? "tomorrow"
           : DAY_NAMES[(day + k) % 7];
