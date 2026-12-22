@@ -1,6 +1,6 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 import { ChevronDown, X } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
@@ -148,10 +148,11 @@ export function MenuTabs({
                     one stays about the same height as a card without. */}
                 <div className="flex items-start gap-4">
                   {item.image && (
-                    <img
+                    <Image
                       src={item.image}
                       alt=""
-                      loading="lazy"
+                      width={80}
+                      height={80}
                       className="size-20 shrink-0 rounded-xl bg-toast object-cover"
                     />
                   )}
@@ -254,9 +255,12 @@ export function MenuTabs({
           <>
             <div className="relative">
               {detail.image && (
-                <img
+                <Image
                   src={detail.image}
                   alt={detail.name}
+                  width={448}
+                  height={336}
+                  sizes="(min-width: 488px) 448px, calc(100vw - 2.5rem)"
                   className="aspect-[4/3] max-h-[55vh] w-full bg-toast object-cover"
                 />
               )}

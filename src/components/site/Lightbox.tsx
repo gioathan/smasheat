@@ -1,6 +1,7 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
+/* eslint-disable @next/next/no-img-element -- optimised via getImageProps below */
+import { getImageProps } from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
@@ -32,6 +33,17 @@ export function Lightbox({ photos }: { photos: Photo[] }) {
 
   if (photos.length === 0) return null;
   const photo = photos[index];
+  // Optimised and cached through Next like the other images. The photo's
+  // shape isn't known up front, so the <img> keeps no width/height and sizes
+  // itself (object-contain inside the max bounds), using the srcset Next
+  // generates for up to the viewer's widest size.
+  const { props: optimized } = getImageProps({
+    src: photo.src,
+    alt: photo.alt,
+    width: 1100,
+    height: 1100,
+    sizes: "min(92vw, 1100px)",
+  });
 
   return (
     <dialog
@@ -58,7 +70,9 @@ export function Lightbox({ photos }: { photos: Photo[] }) {
       <figure className="grid justify-items-center gap-4 px-4 py-20">
         <img
           key={photo.src}
-          src={photo.src}
+          {...optimized}
+          width={undefined}
+          height={undefined}
           alt={photo.alt}
           className="max-h-[calc(100dvh-12rem)] max-w-[min(92vw,1100px)] animate-card-pop rounded-2xl object-contain"
         />

@@ -11,10 +11,15 @@ const nextConfig: NextConfig = {
         pathname: "/storage/v1/object/public/**",
       },
     ],
-    // Only the admin gallery page uses next/image (the public site uses
-    // plain <img>, so this doesn't touch it). Matches the 1-month
-    // Cache-Control already set on upload in gallery/menu actions.ts.
+    // Every site photo goes through next/image: resized per screen, served
+    // as AVIF/WebP, and the optimised file is cached for a month. Safe to
+    // cache that long because nothing is ever overwritten in place:
+    // uploads get a unique UUID filename (gallery/menu actions.ts), and a
+    // swapped photo in public/images must get a new filename (see below).
     minimumCacheTTL: ONE_MONTH,
+    formats: ["image/avif", "image/webp"],
+    // Required since Next.js 16: the only quality the optimiser will serve.
+    qualities: [75],
   },
   experimental: {
     serverActions: {
