@@ -1,3 +1,6 @@
+-- Safe to run more than once: every object is created only if missing, so a
+-- database where this was already run by hand is left as it is.
+--
 -- Smasheat Phase 1 schema: menu, business info, hours, gallery.
 -- Designed so a future Phase 2 (orders/order_items) can reference
 -- menu_items.id (stable uuid) without altering these tables.
@@ -12,7 +15,7 @@ create extension if not exists "pgcrypto";
 create schema if not exists smash_eat;
 
 -- ── Menu ────────────────────────────────────────────────
-create table smash_eat.categories (
+create table if not exists smash_eat.categories (
   id uuid primary key default gen_random_uuid(),
   slug text not null unique,
   name text not null,
@@ -21,7 +24,7 @@ create table smash_eat.categories (
   updated_at timestamptz not null default now()
 );
 
-create table smash_eat.menu_items (
+create table if not exists smash_eat.menu_items (
   id uuid primary key default gen_random_uuid(),
   category_id uuid not null references smash_eat.categories(id) on delete restrict,
   name text not null,
@@ -34,10 +37,10 @@ create table smash_eat.menu_items (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
-create index menu_items_category_order_idx on smash_eat.menu_items (category_id, display_order);
+create index if not exists menu_items_category_order_idx on smash_eat.menu_items (category_id, display_order);
 
 -- ── Business info (singleton row) ──────────────────────
-create table smash_eat.business_info (
+create table if not exists smash_eat.business_info (
   id int primary key default 1 check (id = 1),
   phone text not null,
   address_line text not null,
@@ -52,7 +55,7 @@ create table smash_eat.business_info (
 );
 
 -- ── Regular weekly hours ────────────────────────────────
-create table smash_eat.business_hours (
+create table if not exists smash_eat.business_hours (
   id uuid primary key default gen_random_uuid(),
   day_of_week smallint not null check (day_of_week between 0 and 6), -- 0=Sun..6=Sat
   is_closed boolean not null default false,
@@ -62,7 +65,7 @@ create table smash_eat.business_hours (
 );
 
 -- ── Holiday / one-off overrides ─────────────────────────
-create table smash_eat.hours_overrides (
+create table if not exists smash_eat.hours_overrides (
   id uuid primary key default gen_random_uuid(),
   date date not null unique,
   is_closed boolean not null default true,
@@ -73,14 +76,14 @@ create table smash_eat.hours_overrides (
 );
 
 -- ── Gallery ──────────────────────────────────────────────
-create table smash_eat.gallery_images (
+create table if not exists smash_eat.gallery_images (
   id uuid primary key default gen_random_uuid(),
   image_path text not null,        -- path within the 'gallery' storage bucket
   alt_text text,
   display_order int not null default 0,
   created_at timestamptz not null default now()
 );
-create index gallery_images_order_idx on smash_eat.gallery_images (display_order);
+create index if not exists gallery_images_order_idx on smash_eat.gallery_images (display_order);
 
 -- PostgREST needs USAGE on the schema and privileges on its tables for the
 -- anon/authenticated roles (RLS policies in the next migration still gate
