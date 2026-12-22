@@ -1,23 +1,68 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo_Narrow, Bebas_Neue, DM_Sans } from "next/font/google";
+import {
+  Archivo_Narrow,
+  Bebas_Neue,
+  DM_Sans,
+  Fira_Sans_Condensed,
+  Fira_Sans_Extra_Condensed,
+  Manrope,
+} from "next/font/google";
 import "./globals.css";
 
 const headlineFont = Bebas_Neue({
-  variable: "--font-bebas",
   subsets: ["latin"],
   weight: ["400"],
 });
 
 const labelFont = Archivo_Narrow({
-  variable: "--font-archivo-narrow",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
 });
 
 const copyFont = DM_Sans({
-  variable: "--font-dm-sans",
   subsets: ["latin"],
 });
+
+// Bebas Neue, Archivo Narrow and DM Sans have no Greek letters. These
+// look-alikes sit right after each one in the font stacks, so the browser
+// uses them only for Greek characters; English text is unchanged. Not
+// preloaded: their files download only when Greek is on screen.
+const headlineGreekFont = Fira_Sans_Extra_Condensed({
+  subsets: ["greek"],
+  // One heavy weight only, so headlines match Bebas Neue's weight at 400.
+  weight: ["700"],
+  preload: false,
+});
+
+const labelGreekFont = Fira_Sans_Condensed({
+  subsets: ["greek"],
+  weight: ["500", "600", "700"],
+  preload: false,
+});
+
+const copyGreekFont = Manrope({
+  subsets: ["greek"],
+  preload: false,
+});
+
+type LoadedFont = { style: { fontFamily: string } };
+
+/**
+ * "Latin font, Greek font, fallbacks". next/font's own fallback (a resized
+ * local Arial, which does have Greek letters) must come after the Greek
+ * font, or Greek text is drawn in Arial instead.
+ */
+function fontStack(latin: LoadedFont, greek: LoadedFont): string {
+  const [latinFamily, ...latinFallbacks] = latin.style.fontFamily.split(/,\s*/);
+  const [greekFamily, ...greekFallbacks] = greek.style.fontFamily.split(/,\s*/);
+  return [latinFamily, greekFamily, ...latinFallbacks, ...greekFallbacks].join(", ");
+}
+
+const fontStacks = {
+  "--font-headline-stack": fontStack(headlineFont, headlineGreekFont),
+  "--font-label-stack": fontStack(labelFont, labelGreekFont),
+  "--font-copy-stack": fontStack(copyFont, copyGreekFont),
+} as React.CSSProperties;
 
 export const metadata: Metadata = {
   title: "Smasheat · Smash Burgers in Patras · Notara 60",
@@ -34,7 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${headlineFont.variable} ${labelFont.variable} ${copyFont.variable}`}
+      style={fontStacks}
     >
       <body>{children}</body>
     </html>
