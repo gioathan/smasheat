@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, MapPin, Navigation, Phone, Store } from "lucide-react";
+import { localized } from "@/content/translations";
 import { useLanguage } from "./LanguageProvider";
 import { formatPhoneDisplay, formatPhoneHref, formatTimeRange } from "@/lib/utils";
 import type { BusinessInfo, HoursOverride } from "@/lib/data/business-info";
@@ -28,7 +29,9 @@ export function Visit({
   const { lang, t } = useLanguage();
   if (!businessInfo) return null;
 
+  // The map search keeps the English address, which Google resolves reliably.
   const mapQuery = encodeURIComponent(`Smasheat, ${businessInfo.address_line}`);
+  const address = localized(lang, businessInfo.address_line, businessInfo.address_line_el);
   const channels = [
     businessInfo.wolt_url && {
       href: businessInfo.wolt_url,
@@ -83,7 +86,7 @@ export function Visit({
                     rel="noopener"
                     className="text-char-soft hover:text-flame-ink"
                   >
-                    {businessInfo.address_line}
+                    {address}
                   </a>
                 </dd>
               </div>
@@ -142,7 +145,9 @@ export function Visit({
                       <li key={o.start} className="flex items-start justify-between gap-4">
                         <span>
                           <span className="block font-semibold text-char">{label}</span>
-                          {o.note && <span className="text-char-soft">{o.note}</span>}
+                          {o.note && (
+                            <span className="text-char-soft">{localized(lang, o.note, o.note_el)}</span>
+                          )}
                         </span>
                         <span className={o.is_closed ? "font-semibold text-red-700" : "text-char"}>
                           {o.is_closed ? t.ui.closed : formatTimeRange(o.open_time, o.close_time)}
@@ -180,7 +185,7 @@ export function Visit({
             className="relative h-72 overflow-hidden rounded-2xl border border-line bg-toast sm:h-80"
           >
             <iframe
-              title={t.ui.mapTitle(businessInfo.address_line)}
+              title={t.ui.mapTitle(address)}
               src={`https://maps.google.com/maps?q=${mapQuery}&z=16&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -195,7 +200,7 @@ export function Visit({
                 <strong className="font-headline text-2xl leading-none tracking-[0.02em] text-char">
                   Smasheat
                 </strong>
-                <span className="text-sm text-char-soft">{businessInfo.address_line}</span>
+                <span className="text-sm text-char-soft">{address}</span>
               </span>
             </div>
           </div>

@@ -55,6 +55,14 @@ export default async function HoursOverridesPage() {
             className="mt-1 w-full rounded-lg border border-ink-900/15 px-2 py-1.5 text-sm"
           />
         </div>
+        <div className="flex-1 min-w-40">
+          <label className="block text-xs font-medium text-ink-600">Note in Greek (optional)</label>
+          <input
+            name="note_el"
+            placeholder="π.χ. Κλειστά για το Πάσχα"
+            className="mt-1 w-full rounded-lg border border-ink-900/15 px-2 py-1.5 text-sm"
+          />
+        </div>
         <button
           type="submit"
           className="rounded-full bg-brand-500 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-600"
@@ -79,7 +87,8 @@ export default async function HoursOverridesPage() {
                   timeZone: "UTC",
                 })}
               </span>
-              {o.note ? ` — ${o.note}` : ""} —{" "}
+              {o.note ? ` — ${o.note}` : ""}
+              {o.note_el ? ` / ${o.note_el}` : ""} —{" "}
               {o.is_closed ? "Closed" : `${o.open_time}–${o.close_time}`}
               {o.date < today && (
                 <span className="ml-2 rounded-full bg-ink-900/5 px-2 py-0.5 text-xs text-ink-600">

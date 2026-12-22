@@ -21,6 +21,7 @@ export async function updateBusinessInfo(
     .update({
       phone: parsed.data.phone,
       address_line: parsed.data.address_line,
+      address_line_el: parsed.data.address_line_el || null,
       google_maps_url: parsed.data.google_maps_url,
       google_place_id: parsed.data.google_place_id || null,
       instagram_url: parsed.data.instagram_url || null,

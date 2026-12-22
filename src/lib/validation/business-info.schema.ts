@@ -10,6 +10,7 @@ const optionalUrl = z
 export const businessInfoSchema = z.object({
   phone: z.string().trim().min(6, "Enter a valid phone number."),
   address_line: z.string().trim().min(1, "Address is required."),
+  address_line_el: z.string().trim().optional().or(z.literal("")),
   google_maps_url: z.string().trim().url("Must be a full URL."),
   google_place_id: z
     .string()

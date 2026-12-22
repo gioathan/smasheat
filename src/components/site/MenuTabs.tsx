@@ -56,7 +56,7 @@ export function MenuTabs({
   const total = groups.reduce((n, g) => n + g.items.length, 0);
   const tabs = [
     { id: ALL, label: t.ui.all, count: total },
-    ...groups.map((g) => ({ id: g.id, label: t.ui.categoryNames[g.id] ?? g.name, count: g.items.length })),
+    ...groups.map((g) => ({ id: g.id, label: g.name, count: g.items.length })),
   ];
 
   const shown = active === ALL ? groups : groups.filter((g) => g.id === active);
@@ -221,10 +221,10 @@ export function MenuTabs({
             }`}
           >
             <p className="font-label text-sm font-bold tracking-[0.08em] text-flame uppercase">
-              {t.ui.categoryNames[group.id] ?? group.name}
+              {group.name}
             </p>
             <h3 className="mt-1 font-headline text-4xl leading-none tracking-[0.02em]">
-              {t.ui.houseMade(group.items.length, t.ui.categoryNames[group.id] ?? group.name)}
+              {t.ui.houseMade(group.items.length, group.name)}
             </h3>
             <p className="mt-3 max-w-2xl text-cream/70">{dipsNote}</p>
             <ul className="mt-6 flex flex-wrap gap-2">

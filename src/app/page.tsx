@@ -94,6 +94,7 @@ export default async function Home() {
           <OrderDialog
             phone={businessInfo.phone}
             address={businessInfo.address_line}
+            addressEl={businessInfo.address_line_el}
             woltUrl={businessInfo.wolt_url}
             efoodUrl={businessInfo.efood_url}
             hoursSummary={summary.open}

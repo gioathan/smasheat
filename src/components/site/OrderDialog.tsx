@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { ArrowUpRight, Bike, ChevronRight, Phone, ShoppingBag, UtensilsCrossed, X } from "lucide-react";
 import { formatPhoneDisplay, formatPhoneHref } from "@/lib/utils";
-import { localizeHours } from "@/content/translations";
+import { localized, localizeHours } from "@/content/translations";
 import { useLanguage } from "./LanguageProvider";
 
 type Option = {
@@ -17,12 +17,14 @@ type Option = {
 export function OrderDialog({
   phone,
   address,
+  addressEl,
   woltUrl,
   efoodUrl,
   hoursSummary,
 }: {
   phone: string;
   address: string;
+  addressEl: string | null;
   woltUrl: string | null;
   efoodUrl: string | null;
   hoursSummary: string;
@@ -69,7 +71,7 @@ export function OrderDialog({
       href: "#visit",
       icon: UtensilsCrossed,
       title: t.ui.dineIn,
-      detail: address,
+      detail: localized(lang, address, addressEl),
       external: false,
     },
   ].filter(Boolean) as Option[];

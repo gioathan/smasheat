@@ -69,11 +69,36 @@ export function MenuItemForm({
       </div>
 
       <div>
+        <label className="text-sm font-medium text-ink-900">
+          Name <span className="font-normal text-ink-600">(Greek)</span>
+        </label>
+        <input
+          name="name_el"
+          defaultValue={item?.name_el ?? ""}
+          placeholder="Leave empty to show the English name"
+          className="mt-1 w-full rounded-lg border border-ink-900/15 px-3 py-2 text-sm"
+        />
+      </div>
+
+      <div>
         <label className="text-sm font-medium text-ink-900">Description</label>
         <textarea
           name="description"
           defaultValue={item?.description ?? ""}
           rows={3}
+          className="mt-1 w-full rounded-lg border border-ink-900/15 px-3 py-2 text-sm"
+        />
+      </div>
+
+      <div>
+        <label className="text-sm font-medium text-ink-900">
+          Description <span className="font-normal text-ink-600">(Greek)</span>
+        </label>
+        <textarea
+          name="description_el"
+          defaultValue={item?.description_el ?? ""}
+          rows={3}
+          placeholder="Leave empty to show the English description"
           className="mt-1 w-full rounded-lg border border-ink-900/15 px-3 py-2 text-sm"
         />
       </div>
@@ -95,6 +120,17 @@ export function MenuItemForm({
         <input
           name="allergen_notes"
           defaultValue={item?.allergen_notes ?? ""}
+          className="mt-1 w-full rounded-lg border border-ink-900/15 px-3 py-2 text-sm"
+        />
+      </div>
+
+      <div>
+        <label className="text-sm font-medium text-ink-900">
+          Allergen notes <span className="font-normal text-ink-600">(Greek)</span>
+        </label>
+        <input
+          name="allergen_notes_el"
+          defaultValue={item?.allergen_notes_el ?? ""}
           className="mt-1 w-full rounded-lg border border-ink-900/15 px-3 py-2 text-sm"
         />
       </div>

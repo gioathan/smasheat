@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, CircleAlert } from "lucide-react";
+import { localized } from "@/content/translations";
 import { useLanguage } from "./LanguageProvider";
 import { formatPrice } from "@/lib/utils";
 import type { Category } from "@/lib/data/menu";
@@ -8,12 +9,12 @@ import { MenuTabs, type MenuGroup } from "./MenuTabs";
 import { SectionHeading } from "./SectionHeading";
 
 export function Menu({ categories }: { categories: Category[] }) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   if (categories.length === 0) return null;
 
   const groups: MenuGroup[] = categories.map((category) => ({
     id: category.slug,
-    name: category.name,
+    name: localized(lang, category.name, category.name_el),
     // Only the dips get the name-only chips treatment (with the dips note);
     // a new priceless category renders as regular cards.
     chips:
@@ -21,11 +22,11 @@ export function Menu({ categories }: { categories: Category[] }) {
       category.menu_items.every((item) => item.price_cents == null),
     items: category.menu_items.map((item) => ({
       id: item.id,
-      name: item.name,
-      description: item.description,
+      name: localized(lang, item.name, item.name_el),
+      description: localized(lang, item.description, item.description_el),
       price: formatPrice(item.price_cents),
       available: item.is_available,
-      allergen: item.allergen_notes,
+      allergen: localized(lang, item.allergen_notes, item.allergen_notes_el),
       image: item.image_url,
     })),
   }));

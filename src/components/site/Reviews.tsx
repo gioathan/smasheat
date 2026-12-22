@@ -28,6 +28,9 @@ function Stars({ className = "" }: { className?: string }) {
 
 export function Reviews({ google }: { google: GoogleListing }) {
   const { lang, t } = useLanguage();
+  // Greek visitors read Greek reviews as written, not Google's English translation.
+  const showOriginal = (review: GoogleListing["reviews"][number]) =>
+    lang === "el" && review.translatedFrom === "el" && review.originalText != null;
   const { rating, count, reviews, readUrl, writeUrl } = google;
 
   return (
@@ -90,7 +93,7 @@ export function Reviews({ google }: { google: GoogleListing }) {
                 <Quote className="absolute top-5 right-5 size-10 fill-flame/10 text-flame/20" />
                 <Stars />
                 <blockquote className="mt-4 line-clamp-6 leading-relaxed text-char italic">
-                  “{review.text}”
+                  “{showOriginal(review) ? review.originalText : review.text}”
                 </blockquote>
                 <div className="mt-auto flex items-center gap-3 pt-6">
                   <span className="grid size-10 shrink-0 place-items-center rounded-full bg-flame font-headline text-xl text-white">
@@ -112,7 +115,7 @@ export function Reviews({ google }: { google: GoogleListing }) {
                       </span>
                     )}
                     <span className="text-xs text-char-soft">
-                      {review.translatedFrom
+                      {review.translatedFrom && !showOriginal(review)
                         ? t.ui.googleReviewTranslated(languageName(review.translatedFrom, lang))
                         : t.ui.googleReview}
                     </span>

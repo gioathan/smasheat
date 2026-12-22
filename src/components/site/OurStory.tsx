@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { Check, UtensilsCrossed } from "lucide-react";
+import { localized } from "@/content/translations";
 import { useLanguage } from "./LanguageProvider";
 import type { GalleryImage } from "@/lib/data/gallery";
 import { formatRating, type GoogleListing } from "@/lib/data/google-listing";
@@ -20,12 +21,14 @@ export function OurStory({
   google: GoogleListing;
   images: (GalleryImage & { url: string })[];
 }) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const story = t.story;
   // An uploaded photo only gets a caption if the admin gave it alt text.
   const photos = FALLBACK_PHOTOS.map((fallback, i) => {
     const uploaded = images[i];
-    return uploaded ? { src: uploaded.url, caption: uploaded.alt_text ?? "" } : { ...fallback, caption: t.ui.photoCaptions[i] ?? fallback.caption };
+    return uploaded
+      ? { src: uploaded.url, caption: localized(lang, uploaded.alt_text, uploaded.alt_text_el) ?? "" }
+      : { ...fallback, caption: t.ui.photoCaptions[i] ?? fallback.caption };
   });
 
   const rating = google.rating != null ? formatRating(google.rating) : null;

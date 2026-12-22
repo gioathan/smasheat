@@ -33,9 +33,16 @@ export function GalleryUploader() {
         />
       </div>
       <div className="min-w-0">
-        <label className="block text-xs font-medium text-ink-600">Alt text (optional)</label>
+        <label className="block text-xs font-medium text-ink-600">Caption (optional)</label>
         <input
           name="alt_text"
+          className="mt-1 w-full rounded-lg border border-ink-900/15 px-2 py-1.5 text-sm"
+        />
+      </div>
+      <div className="min-w-0">
+        <label className="block text-xs font-medium text-ink-600">Caption in Greek (optional)</label>
+        <input
+          name="alt_text_el"
           className="mt-1 w-full rounded-lg border border-ink-900/15 px-2 py-1.5 text-sm"
         />
       </div>

@@ -96,6 +96,7 @@ export type HolidayRange = {
   open_time: string | null;
   close_time: string | null;
   note: string | null;
+  note_el: string | null;
 };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -118,7 +119,8 @@ export function groupHolidayOverrides(overrides: HoursOverride[]): HolidayRange[
       last.is_closed === o.is_closed &&
       last.open_time === o.open_time &&
       last.close_time === o.close_time &&
-      (last.note ?? null) === (o.note ?? null);
+      (last.note ?? null) === (o.note ?? null) &&
+      (last.note_el ?? null) === (o.note_el ?? null);
     if (last && consecutive && sameHours) {
       last.end = o.date;
     } else if (!last || o.date !== last.end) {
@@ -130,6 +132,7 @@ export function groupHolidayOverrides(overrides: HoursOverride[]): HolidayRange[
         open_time: o.open_time,
         close_time: o.close_time,
         note: o.note,
+        note_el: o.note_el,
       });
     }
   }
