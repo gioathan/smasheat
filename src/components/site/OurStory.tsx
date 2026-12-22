@@ -1,7 +1,8 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
-import { Check, UtensilsCrossed } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Check, ChevronDown, UtensilsCrossed } from "lucide-react";
 import { localized } from "@/content/translations";
 import { useLanguage } from "./LanguageProvider";
 import type { GalleryImage } from "@/lib/data/gallery";
@@ -33,6 +34,21 @@ export function OurStory({
 
   const rating = google.rating != null ? formatRating(google.rating) : null;
 
+  // The ghost-kitchen story is long: it starts clamped with a "Read more".
+  const [expanded, setExpanded] = useState(false);
+  const [overflows, setOverflows] = useState(false);
+  const bodyRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    const body = bodyRef.current;
+    if (!body) return;
+    // Fires once on observe and again on resize, language or font change.
+    const observer = new ResizeObserver(() => {
+      setOverflows(body.scrollHeight > body.clientHeight + 1);
+    });
+    observer.observe(body);
+    return () => observer.disconnect();
+  }, []);
+
   const stats = [
     rating && { value: `${rating}★`, label: t.ui.googleScore, accent: true },
     { value: "6", label: t.ui.nightsAWeek, accent: false },
@@ -54,19 +70,19 @@ export function OurStory({
         </div>
 
         {/*
-          Desktop: three stretched columns sharing subgrid rows
-          (header / title / body / bottom box) so both story cards line
-          up row-by-row no matter how long each text is — EN or EL.
-          The body row absorbs the length difference, keeping the
-          bullets/stats boxes on the same baseline. Mobile stacks.
+          Desktop: three columns whose height is set by The Smash card alone.
+          The photos and the ghost-kitchen card fill that height without
+          adding to it (h-0 + min-h-full), so nothing stretches into empty
+          space; the ghost-kitchen text shows what fits, fading out above a
+          "Read more". Expanded, that card sets the height instead and The
+          Smash keeps its own. Mobile stacks, with the text clamped to 8 lines.
         */}
-        <div
-          data-reveal-group
-          className="mt-12 grid items-stretch gap-6 lg:grid-cols-3 lg:grid-rows-[auto_auto_1fr_auto] lg:gap-y-5"
-        >
+        <div data-reveal-group className="mt-12 grid gap-6 lg:grid-cols-3">
           <article
             data-reveal
-            className="flex h-full flex-col rounded-2xl border border-line bg-white p-8 lg:row-span-4 lg:grid lg:grid-rows-subgrid"
+            className={`flex flex-col rounded-2xl border border-line bg-white p-8 ${
+              expanded ? "lg:self-start" : ""
+            }`}
           >
             <div className="flex items-start justify-between gap-4">
               <span className="font-headline text-6xl leading-none text-flame">01</span>
@@ -74,11 +90,11 @@ export function OurStory({
                 {story.smash.overlayLabel}
               </span>
             </div>
-            <h3 className="mt-5 font-headline text-4xl leading-none tracking-[0.02em] text-char lg:mt-0">
+            <h3 className="mt-5 font-headline text-4xl leading-none tracking-[0.02em] text-char">
               {story.smash.title}
             </h3>
-            <p className="mt-4 leading-relaxed text-char-soft lg:mt-0">{story.smash.body}</p>
-            <ul className="mt-6 grid content-center gap-3 rounded-xl bg-toast/70 p-4 lg:mt-0">
+            <p className="mt-4 flex-1 leading-relaxed text-char-soft">{story.smash.body}</p>
+            <ul className="mt-6 grid gap-3 rounded-xl bg-toast/70 p-4">
               {story.smash.bullets.map((bullet) => (
                 <li key={bullet.label} className="flex gap-2.5">
                   <Check className="mt-0.5 size-4 shrink-0 text-flame" strokeWidth={3} />
@@ -93,7 +109,10 @@ export function OurStory({
             </ul>
           </article>
 
-          <div data-reveal className="grid h-full grid-cols-2 gap-6 lg:row-span-4 lg:grid-cols-1 lg:grid-rows-2">
+          <div
+            data-reveal
+            className="grid grid-cols-2 gap-6 lg:h-0 lg:min-h-full lg:grid-cols-1 lg:grid-rows-2"
+          >
             {photos.map((photo) => (
               <figure
                 key={photo.src}
@@ -116,7 +135,9 @@ export function OurStory({
 
           <article
             data-reveal
-            className="flex h-full flex-col rounded-2xl bg-char p-8 text-cream shadow-float lg:row-span-4 lg:grid lg:grid-rows-subgrid"
+            className={`flex flex-col rounded-2xl bg-char p-8 text-cream shadow-float ${
+              expanded ? "" : "lg:h-0 lg:min-h-full"
+            }`}
           >
             <div className="flex items-start justify-between gap-4">
               <span className="font-headline text-6xl leading-none text-flame">02</span>
@@ -124,11 +145,41 @@ export function OurStory({
                 {story.table.overlayLabel}
               </span>
             </div>
-            <h3 className="mt-5 font-headline text-4xl leading-none tracking-[0.02em] lg:mt-0">
+            <h3 className="mt-5 font-headline text-4xl leading-none tracking-[0.02em]">
               {story.table.title}
             </h3>
-            <p className="mt-4 leading-relaxed text-cream/75 lg:mt-0">{story.table.body}</p>
-            <dl className="mt-6 grid grid-cols-3 content-center gap-2 rounded-xl bg-white/5 p-4 text-center lg:mt-0">
+            <div className="mt-4 flex min-h-0 flex-1 flex-col">
+              <p
+                ref={bodyRef}
+                id="story-ghost-kitchen"
+                className={`leading-relaxed text-cream/75 ${
+                  expanded
+                    ? ""
+                    : `max-lg:line-clamp-8 lg:min-h-0 lg:flex-1 lg:overflow-hidden ${
+                        overflows
+                          ? "lg:[mask-image:linear-gradient(to_bottom,black_calc(100%-3.5rem),transparent)]"
+                          : ""
+                      }`
+                }`}
+              >
+                {story.table.body}
+              </p>
+              {(overflows || expanded) && (
+                <button
+                  type="button"
+                  aria-expanded={expanded}
+                  aria-controls="story-ghost-kitchen"
+                  onClick={() => setExpanded((open) => !open)}
+                  className="mt-3 inline-flex shrink-0 items-center gap-1 self-start font-label text-xs font-bold tracking-[0.08em] text-flame uppercase hover:text-flame-soft"
+                >
+                  {expanded ? t.ui.readLess : t.ui.readMore}
+                  <ChevronDown
+                    className={`size-3.5 transition-transform ${expanded ? "rotate-180" : ""}`}
+                  />
+                </button>
+              )}
+            </div>
+            <dl className="mt-6 grid grid-cols-3 gap-2 rounded-xl bg-white/5 p-4 text-center">
               {stats.map((stat) => (
                 <div key={stat.label}>
                   <dt className="sr-only">{stat.label}</dt>

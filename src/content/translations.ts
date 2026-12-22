@@ -115,6 +115,8 @@ const en = {
     closePhotoViewer: "Close photo viewer",
     previousPhoto: "Previous photo",
     nextPhoto: "Next photo",
+    readMore: "Read more",
+    readLess: "Show less",
   },
 };
 
@@ -273,6 +275,8 @@ const el: SiteContent = {
     closePhotoViewer: "Κλείσιμο προβολής φωτογραφιών",
     previousPhoto: "Προηγούμενη φωτογραφία",
     nextPhoto: "Επόμενη φωτογραφία",
+    readMore: "Διάβασε περισσότερα",
+    readLess: "Λιγότερα",
   },
 };
 
