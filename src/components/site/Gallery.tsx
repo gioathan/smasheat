@@ -1,6 +1,8 @@
+"use client";
+
 /* eslint-disable @next/next/no-img-element */
 import { ArrowRight, Camera } from "lucide-react";
-import { sectionCopy } from "@/content/story";
+import { useLanguage } from "./LanguageProvider";
 import type { BusinessInfo } from "@/lib/data/business-info";
 import type { GalleryImage } from "@/lib/data/gallery";
 import { Lightbox, type Photo } from "./Lightbox";
@@ -28,11 +30,12 @@ export function Gallery({
   images: (GalleryImage & { url: string })[];
   businessInfo: BusinessInfo | null;
 }) {
+  const { t } = useLanguage();
   const photos: Photo[] = FALLBACK_PHOTOS.map((fallback, i) => {
     const uploaded = images[i];
     return uploaded
-      ? { src: uploaded.url, alt: uploaded.alt_text ?? fallback.alt, caption: uploaded.alt_text ?? fallback.caption }
-      : fallback;
+      ? { src: uploaded.url, alt: uploaded.alt_text ?? fallback.alt, caption: uploaded.alt_text ?? t.ui.galleryCaptions[i] ?? fallback.caption }
+      : { ...fallback, caption: t.ui.galleryCaptions[i] ?? fallback.caption };
   });
   const instagram = businessInfo?.instagram_url ?? null;
 
@@ -40,7 +43,7 @@ export function Gallery({
     <section id="gallery" aria-labelledby="gallery-title" className="bg-char py-20 text-cream lg:py-28">
       <div className="mx-auto max-w-[1280px] px-5 lg:px-12">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading id="gallery-title" copy={sectionCopy.gallery} tone="dark" />
+          <SectionHeading id="gallery-title" copy={t.sectionCopy.gallery} tone="dark" />
           {instagram && (
             <a
               data-reveal
@@ -50,7 +53,7 @@ export function Gallery({
               className="flex h-11 items-center gap-2 rounded-lg bg-flame px-5 font-label text-sm font-bold tracking-[0.06em] text-white uppercase shadow-[0_4px_0_rgb(0_0_0/0.4)] transition active:translate-y-0.5 active:shadow-none"
             >
               <Camera className="size-4" />
-              Follow {instagramHandle(instagram)}
+              {t.ui.follow(instagramHandle(instagram))}
             </a>
           )}
         </div>
@@ -61,7 +64,7 @@ export function Gallery({
               <button
                 type="button"
                 data-photo-index={i}
-                aria-label={`Open photo: ${photo.caption}`}
+                aria-label={t.ui.openPhoto(photo.caption)}
                 className="group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-2xl bg-char-muted lg:aspect-[4/3]"
               >
                 <img
@@ -89,10 +92,10 @@ export function Gallery({
                   <Camera className="size-6" />
                 </span>
                 <strong className="font-headline text-2xl leading-none tracking-[0.02em] sm:text-3xl">
-                  Follow along on Instagram
+                  {t.ui.followInstagram}
                 </strong>
                 <span className="hidden max-w-[16rem] text-sm text-cream/65 sm:block">
-                  Specials, drops and menu news
+                  {t.ui.instagramSub}
                 </span>
                 <span className="flex items-center gap-1 font-label text-xs font-bold tracking-[0.08em] text-flame uppercase">
                   {instagramHandle(instagram)} <ArrowRight className="size-3.5" />

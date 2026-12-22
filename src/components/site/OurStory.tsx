@@ -1,6 +1,8 @@
+"use client";
+
 /* eslint-disable @next/next/no-img-element */
 import { Check, UtensilsCrossed } from "lucide-react";
-import { brand, sectionCopy, story } from "@/content/story";
+import { useLanguage } from "./LanguageProvider";
 import type { GalleryImage } from "@/lib/data/gallery";
 import { formatRating, type GoogleListing } from "@/lib/data/google-listing";
 import { SectionHeading } from "./SectionHeading";
@@ -18,31 +20,33 @@ export function OurStory({
   google: GoogleListing;
   images: (GalleryImage & { url: string })[];
 }) {
+  const { t } = useLanguage();
+  const story = t.story;
   // An uploaded photo only gets a caption if the admin gave it alt text.
   const photos = FALLBACK_PHOTOS.map((fallback, i) => {
     const uploaded = images[i];
-    return uploaded ? { src: uploaded.url, caption: uploaded.alt_text ?? "" } : fallback;
+    return uploaded ? { src: uploaded.url, caption: uploaded.alt_text ?? "" } : { ...fallback, caption: t.ui.photoCaptions[i] ?? fallback.caption };
   });
 
   const rating = google.rating != null ? formatRating(google.rating) : null;
 
   const stats = [
-    rating && { value: `${rating}★`, label: "Google score", accent: true },
-    { value: "6", label: "Nights a week", accent: false },
-    { value: "9", label: "House dips", accent: true },
+    rating && { value: `${rating}★`, label: t.ui.googleScore, accent: true },
+    { value: "6", label: t.ui.nightsAWeek, accent: false },
+    { value: "9", label: t.ui.houseDips, accent: true },
   ].filter(Boolean) as { value: string; label: string; accent: boolean }[];
 
   return (
     <section id="story" aria-labelledby="story-title" className="py-20 lg:py-28">
       <div className="mx-auto max-w-[1280px] px-5 lg:px-12">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading id="story-title" copy={sectionCopy.story} />
+          <SectionHeading id="story-title" copy={t.sectionCopy.story} />
           <p
             data-reveal
             className="inline-flex items-center gap-2 rounded-full bg-flame-soft/60 px-4 py-2 font-label text-xs font-bold tracking-[0.06em] text-char uppercase"
           >
             <UtensilsCrossed className="size-4 text-flame" />
-            {brand.serviceTypes}
+            {t.brand.serviceTypes}
           </p>
         </div>
 

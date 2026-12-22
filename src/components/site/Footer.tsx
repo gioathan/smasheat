@@ -1,6 +1,10 @@
+"use client";
+
 /* eslint-disable @next/next/no-img-element */
 import { ArrowUp, Camera, Phone } from "lucide-react";
-import { brand, footerLinks } from "@/content/story";
+import { brand } from "@/content/story";
+import { localizeHours } from "@/content/translations";
+import { useLanguage } from "./LanguageProvider";
 import { formatPhoneDisplay, formatPhoneHref } from "@/lib/utils";
 import type { BusinessInfo } from "@/lib/data/business-info";
 import type { HoursRow } from "@/lib/hours-summary";
@@ -25,6 +29,7 @@ export function Footer({
   overrides: DateWindows;
   hoursSummary: string;
 }) {
+  const { lang, t } = useLanguage();
   const instagram = businessInfo?.instagram_url;
   const handle = instagram ? `@${new URL(instagram).pathname.split("/").filter(Boolean)[0] ?? ""}` : null;
 
@@ -37,7 +42,7 @@ export function Footer({
             <span className="font-headline text-5xl leading-none tracking-[0.04em]">{brand.name}</span>
           </a>
           <p className="mt-4 max-w-sm leading-relaxed text-cream/70">
-            Hand-smashed burgers, crispy buttermilk chicken and loaded fries, right on Notara Street.
+            {t.ui.footerBlurb}
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             {instagram && handle && (
@@ -54,15 +59,15 @@ export function Footer({
         </div>
 
         <div>
-          <h3 className={heading}>Opening hours</h3>
+          <h3 className={heading}>{t.ui.openingHours}</h3>
           <div className="mt-3 -mx-2">
             <HoursTable rows={hoursRows} tone="dark" />
           </div>
-          <StatusPill weekly={weekly} overrides={overrides} fallback={hoursSummary} tone="dark" className="mt-3" />
+          <StatusPill weekly={weekly} overrides={overrides} fallback={localizeHours(hoursSummary, lang)} tone="dark" className="mt-3" />
         </div>
 
         <div>
-          <h3 className={heading}>Find us</h3>
+          <h3 className={heading}>{t.ui.findUs}</h3>
           {businessInfo && (
             <a href="#visit" className="mt-3 block text-cream/80 hover:text-flame">
               {businessInfo.address_line}
@@ -71,7 +76,7 @@ export function Footer({
           {(businessInfo?.wolt_url || businessInfo?.efood_url) && (
             <>
               <p className="mt-4 font-label text-xs font-bold tracking-[0.08em] text-cream/50 uppercase">
-                Order delivery online
+                {t.ui.orderDeliveryOnline}
               </p>
               <div className="mt-2 flex gap-2">
                 {businessInfo?.wolt_url && (
@@ -99,10 +104,10 @@ export function Footer({
           )}
         </div>
 
-        <nav aria-label="Footer">
-          <h3 className={heading}>Explore</h3>
+        <nav aria-label={t.ui.footerNav}>
+          <h3 className={heading}>{t.ui.explore}</h3>
           <ul className="mt-3 grid gap-1.5">
-            {[...footerLinks.explore, { label: "Visit", href: "#visit" }].map((link) => (
+            {[...t.footerExplore, { label: t.ui.visit, href: "#visit" }].map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
@@ -124,7 +129,7 @@ export function Footer({
           href="#top"
           className="flex items-center gap-1.5 font-label text-xs font-bold tracking-[0.08em] uppercase hover:text-flame"
         >
-          Back to top <ArrowUp className="size-3.5" />
+          {t.ui.backToTop} <ArrowUp className="size-3.5" />
         </a>
       </div>
     </footer>

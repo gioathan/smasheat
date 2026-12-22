@@ -3,6 +3,8 @@
 import { useSyncExternalStore } from "react";
 import type { HoursRow } from "@/lib/hours-summary";
 import { athensClock } from "@/lib/open-status";
+import { localizeHours } from "@/content/translations";
+import { useLanguage } from "./LanguageProvider";
 
 const noSubscribe = () => () => {};
 const todayInAthens = () => athensClock(new Date()).day;
@@ -12,13 +14,14 @@ const noToday = () => null;
 
 /** Weekly hours; the row covering today (Athens time) is emphasised. */
 export function HoursTable({ rows, tone = "light" }: { rows: HoursRow[]; tone?: "light" | "dark" }) {
+  const { lang, t } = useLanguage();
   const today = useSyncExternalStore(noSubscribe, todayInAthens, noToday);
 
   const dark = tone === "dark";
 
   return (
     <table className="w-full text-sm tabular-nums">
-      <caption className="sr-only">Opening hours</caption>
+      <caption className="sr-only">{t.ui.openingHours}</caption>
       <tbody>
         {rows.map((row) => {
           const isToday = today != null && row.dayIndexes.includes(today);
@@ -34,10 +37,10 @@ export function HoursTable({ rows, tone = "light" }: { rows: HoursRow[]; tone?: 
                   isToday ? (dark ? "text-cream" : "font-bold text-char") : dark ? "text-cream/60" : "text-char-soft"
                 }`}
               >
-                {row.days}
+                {localizeHours(row.days, lang)}
                 {isToday && (
                   <span className="ml-2 inline-block rounded bg-flame px-1.5 py-0.5 font-label text-[0.6rem] font-bold tracking-[0.08em] text-white uppercase">
-                    Today
+                    {t.ui.today}
                   </span>
                 )}
               </th>
@@ -56,7 +59,7 @@ export function HoursTable({ rows, tone = "light" }: { rows: HoursRow[]; tone?: 
                         : "text-char"
                 }`}
               >
-                {row.time}
+                {localizeHours(row.time, lang)}
               </td>
             </tr>
           );

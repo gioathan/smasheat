@@ -3,6 +3,7 @@
 
 import { useRef, useState } from "react";
 import { ChevronDown, X } from "lucide-react";
+import { useLanguage } from "./LanguageProvider";
 
 export type MenuCard = {
   id: string;
@@ -35,6 +36,7 @@ export function MenuTabs({
   groups: MenuGroup[];
   dipsNote: string;
 }) {
+  const { t } = useLanguage();
   const [active, setActive] = useState(ALL);
   // Cards only animate after the visitor switches tabs; on first view the
   // whole grid pops in with the rest of the section.
@@ -53,8 +55,8 @@ export function MenuTabs({
 
   const total = groups.reduce((n, g) => n + g.items.length, 0);
   const tabs = [
-    { id: ALL, label: "All", count: total },
-    ...groups.map((g) => ({ id: g.id, label: g.name, count: g.items.length })),
+    { id: ALL, label: t.ui.all, count: total },
+    ...groups.map((g) => ({ id: g.id, label: t.ui.categoryNames[g.id] ?? g.name, count: g.items.length })),
   ];
 
   const shown = active === ALL ? groups : groups.filter((g) => g.id === active);
@@ -89,7 +91,7 @@ export function MenuTabs({
       {heading}
       <div
         role="tablist"
-        aria-label="Menu categories"
+        aria-label={t.ui.menuCategories}
         data-reveal
         className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] lg:mx-0 lg:max-w-[60%] lg:flex-wrap lg:justify-end lg:overflow-visible lg:px-0 lg:pb-0"
       >
@@ -175,7 +177,7 @@ export function MenuTabs({
                           item.available ? "text-flame-ink" : "text-char-soft"
                         }`}
                       >
-                        {item.available ? item.price : "Sold out"}
+                        {item.available ? item.price : t.ui.soldOut}
                       </span>
                     </div>
                     {item.description && (
@@ -206,7 +208,7 @@ export function MenuTabs({
             }}
             className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-lg border-2 border-char font-label text-sm font-bold tracking-[0.06em] text-char uppercase transition-colors active:bg-char active:text-cream md:hidden"
           >
-            {expanded ? "Show less" : `Show ${cards.length - MOBILE_PREVIEW} more`}
+            {expanded ? t.ui.showLess : t.ui.showMore(cards.length - MOBILE_PREVIEW)}
             <ChevronDown className={`size-4 transition-transform ${expanded ? "rotate-180" : ""}`} />
           </button>
         )}
@@ -219,10 +221,10 @@ export function MenuTabs({
             }`}
           >
             <p className="font-label text-sm font-bold tracking-[0.08em] text-flame uppercase">
-              {group.name}
+              {t.ui.categoryNames[group.id] ?? group.name}
             </p>
             <h3 className="mt-1 font-headline text-4xl leading-none tracking-[0.02em]">
-              {group.items.length} house-made {group.name.toLowerCase()}
+              {t.ui.houseMade(group.items.length, t.ui.categoryNames[group.id] ?? group.name)}
             </h3>
             <p className="mt-3 max-w-2xl text-cream/70">{dipsNote}</p>
             <ul className="mt-6 flex flex-wrap gap-2">
@@ -261,7 +263,7 @@ export function MenuTabs({
               <button
                 type="button"
                 onClick={() => detailRef.current?.close()}
-                aria-label="Close"
+                aria-label={t.ui.close}
                 className="absolute top-3 right-3 grid size-10 place-items-center rounded-lg bg-cream text-char shadow-pop-sm transition-colors hover:bg-char hover:text-cream"
               >
                 <X className="size-5" />
@@ -280,7 +282,7 @@ export function MenuTabs({
                     detail.available ? "text-flame-ink" : "text-char-soft"
                   }`}
                 >
-                  {detail.available ? detail.price : "Sold out"}
+                  {detail.available ? detail.price : t.ui.soldOut}
                 </span>
               </div>
               {detail.description && (

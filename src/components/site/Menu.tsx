@@ -1,11 +1,14 @@
+"use client";
+
 import { ArrowRight, CircleAlert } from "lucide-react";
-import { allergenDisclaimer, dipsNote, menuCta, sectionCopy } from "@/content/story";
+import { useLanguage } from "./LanguageProvider";
 import { formatPrice } from "@/lib/utils";
 import type { Category } from "@/lib/data/menu";
 import { MenuTabs, type MenuGroup } from "./MenuTabs";
 import { SectionHeading } from "./SectionHeading";
 
 export function Menu({ categories }: { categories: Category[] }) {
+  const { t } = useLanguage();
   if (categories.length === 0) return null;
 
   const groups: MenuGroup[] = categories.map((category) => ({
@@ -31,9 +34,9 @@ export function Menu({ categories }: { categories: Category[] }) {
     <section id="menu" aria-labelledby="menu-title" className="bg-toast/50 py-20 lg:py-28">
       <div className="mx-auto max-w-[1280px] px-5 lg:px-12">
         <MenuTabs
-          heading={<SectionHeading id="menu-title" copy={sectionCopy.menu} />}
+          heading={<SectionHeading id="menu-title" copy={t.sectionCopy.menu} />}
           groups={groups}
-          dipsNote={dipsNote}
+          dipsNote={t.dipsNote}
         />
         <MenuFooter />
       </div>
@@ -42,6 +45,7 @@ export function Menu({ categories }: { categories: Category[] }) {
 }
 
 function MenuFooter() {
+  const { t } = useLanguage();
   return (
     <div
       data-reveal
@@ -50,7 +54,7 @@ function MenuFooter() {
       <p className="flex items-start gap-3 text-sm text-char-soft">
         <CircleAlert className="mt-0.5 size-5 shrink-0 text-flame" />
         <span>
-          <strong className="font-semibold text-char">{menuCta.heading}</strong> {allergenDisclaimer}
+          <strong className="font-semibold text-char">{t.menuCta.heading}</strong> {t.allergenDisclaimer}
         </span>
       </p>
       <button
@@ -58,7 +62,7 @@ function MenuFooter() {
         data-order-trigger
         className="flex h-10 shrink-0 items-center gap-2 rounded-lg bg-char px-4 font-label text-sm font-bold tracking-[0.06em] text-cream uppercase transition hover:bg-char-muted"
       >
-        Order now <ArrowRight className="size-4" />
+        {t.ui.orderNow} <ArrowRight className="size-4" />
       </button>
     </div>
   );

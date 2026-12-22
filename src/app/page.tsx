@@ -10,6 +10,7 @@ import { Footer } from "@/components/site/Footer";
 import { OrderBar } from "@/components/site/OrderBar";
 import { OrderDialog } from "@/components/site/OrderDialog";
 import { ScrollEffects } from "@/components/site/ScrollEffects";
+import { LanguageProvider, SkipToContent } from "@/components/site/LanguageProvider";
 import { getMenu } from "@/lib/data/menu";
 import {
   getBusinessHours,
@@ -51,13 +52,8 @@ export default async function Home() {
   const openHours = days && time ? { days, time } : null;
 
   return (
-    <>
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-70 focus:rounded-lg focus:bg-char focus:px-4 focus:py-3 focus:font-label focus:font-bold focus:text-cream"
-      >
-        Skip to content
-      </a>
+    <LanguageProvider>
+      <SkipToContent />
 
       <Header
         businessInfo={businessInfo}
@@ -106,6 +102,6 @@ export default async function Home() {
       )}
 
       <ScrollEffects />
-    </>
+    </LanguageProvider>
   );
 }

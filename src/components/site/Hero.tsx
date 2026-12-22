@@ -1,6 +1,10 @@
+"use client";
+
 /* eslint-disable @next/next/no-img-element */
 import { ArrowRight, Star } from "lucide-react";
 import { brand } from "@/content/story";
+import { localizeHours } from "@/content/translations";
+import { useLanguage } from "./LanguageProvider";
 import { formatRating, type GoogleListing } from "@/lib/data/google-listing";
 
 const FALLBACK_HERO_IMAGE = "/images/table-share.jpg";
@@ -15,8 +19,9 @@ export function Hero({
   /** e.g. { days: "Tue–Sun", time: "17:00–00:00" } */
   openHours: { days: string; time: string } | null;
 }) {
+  const { lang, t } = useLanguage();
   const rating = google.rating != null ? formatRating(google.rating) : null;
-  const lines = brand.heroHeadlineLines;
+  const lines = t.brand.heroHeadlineLines;
   const lead = lines.slice(0, -1);
   const accent = lines[lines.length - 1];
 
@@ -27,17 +32,17 @@ export function Hero({
           {rating} <Star className="inline size-5 -translate-y-0.5 fill-current" />
         </>
       ),
-      label: google.count != null ? `Google · ${google.count} reviews` : "Google rating",
+      label: google.count != null ? t.ui.googleReviews(google.count) : t.ui.googleRating,
       accent: true,
     },
     {
       value: google.priceRange ?? brand.priceRange,
-      label: "Per person",
+      label: t.ui.perPerson,
       accent: false,
     },
     openHours && {
       value: openHours.time,
-      label: `Open ${openHours.days}`,
+      label: t.ui.openDays(localizeHours(openHours.days, lang)),
       accent: false,
     },
   ].filter(Boolean) as { value: React.ReactNode; label: string; accent: boolean }[];
@@ -55,7 +60,7 @@ export function Hero({
             className="inline-flex items-center gap-2 rounded-full bg-char px-3 py-1.5 font-label text-xs font-bold tracking-[0.08em] text-cream uppercase"
           >
             <span className="size-2 rounded-full bg-flame" />
-            {brand.eyebrow}
+            {t.brand.eyebrow}
           </p>
 
           <h1
@@ -83,7 +88,7 @@ export function Hero({
             style={{ "--reveal-delay": "160ms" } as React.CSSProperties}
             className="mt-6 max-w-[34rem] text-lg leading-relaxed text-char-soft"
           >
-            {brand.heroDescription}
+            {t.brand.heroDescription}
           </p>
 
           <div
@@ -96,13 +101,13 @@ export function Hero({
               data-order-trigger
               className="flex h-12 items-center gap-2 rounded-lg bg-flame px-6 font-label font-bold tracking-[0.06em] text-white uppercase shadow-pop transition hover:bg-flame-ink active:translate-y-1 active:shadow-pop-sm"
             >
-              Order now <ArrowRight className="size-4" />
+              {t.ui.orderNow} <ArrowRight className="size-4" />
             </button>
             <a
               href="#menu"
               className="flex h-12 items-center rounded-lg bg-char px-6 font-label font-bold tracking-[0.06em] text-cream uppercase transition hover:bg-char-muted"
             >
-              Explore the menu
+              {t.ui.exploreMenu}
             </a>
           </div>
 
@@ -136,7 +141,7 @@ export function Hero({
           <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-toast shadow-float lg:aspect-[592/420]">
             <img
               src={heroImageUrl ?? FALLBACK_HERO_IMAGE}
-              alt="Smasheat burgers and loaded fries on the table"
+              alt={t.ui.heroImageAlt}
               fetchPriority="high"
               className="size-full object-cover"
             />
@@ -166,7 +171,7 @@ export function Hero({
               <span className="font-label text-[0.65rem] font-bold tracking-[0.08em] text-flame-ink uppercase">
                 {brand.name}
               </span>
-              <span className="text-sm leading-snug font-medium text-char">{brand.tagline}</span>
+              <span className="text-sm leading-snug font-medium text-char">{t.brand.tagline}</span>
             </span>
           </div>
         </div>
