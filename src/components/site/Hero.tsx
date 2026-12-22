@@ -1,6 +1,6 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
+import Image from "next/image";
 import { ArrowRight, Star } from "lucide-react";
 import { brand } from "@/content/story";
 import { localizeHours } from "@/content/translations";
@@ -138,12 +138,16 @@ export function Hero({
           style={{ "--reveal-delay": "200ms" } as React.CSSProperties}
           className="relative mx-auto w-full max-w-[36rem] pb-10 lg:max-w-none"
         >
-          <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-toast shadow-float lg:aspect-[592/420]">
-            <img
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-toast shadow-float lg:aspect-[592/420]">
+            {/* The largest thing above the fold: load it first, not lazily. */}
+            <Image
               src={heroImageUrl ?? FALLBACK_HERO_IMAGE}
               alt={t.ui.heroImageAlt}
+              fill
+              sizes="(min-width: 1024px) 592px, (min-width: 616px) 36rem, calc(100vw - 2.5rem)"
+              loading="eager"
               fetchPriority="high"
-              className="size-full object-cover"
+              className="object-cover"
             />
           </div>
 
@@ -160,7 +164,7 @@ export function Hero({
           )}
 
           <div className="absolute bottom-0 left-4 flex max-w-[20rem] items-center gap-3 rounded-xl bg-white p-3 pr-5 shadow-float sm:-left-6">
-            <img
+            <Image
               src="/images/logo.avif"
               alt=""
               width={48}

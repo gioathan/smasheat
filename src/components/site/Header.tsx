@@ -1,6 +1,6 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
+import Image from "next/image";
 import { ArrowRight, MapPin, Phone } from "lucide-react";
 import { brand } from "@/content/story";
 import { localized, localizeHours } from "@/content/translations";
@@ -34,7 +34,7 @@ export function Header({
       {/* Desktop: floating dark bar */}
       <div className="mx-auto mt-4 hidden h-20 max-w-[1232px] items-center justify-between gap-4 rounded-2xl bg-char/95 px-6 text-cream shadow-float backdrop-blur-md lg:mx-6 lg:flex xl:mx-auto">
         <a href="#top" className="flex shrink-0 items-center gap-3" aria-label={t.ui.backToTopAria}>
-          <img src="/images/logo.avif" alt="" width={40} height={40} className="size-10 rounded-full" />
+          <Image src="/images/logo.avif" alt="" width={40} height={40} className="size-10 rounded-full" />
           <span className="grid leading-none">
             <span className="font-headline text-[1.7rem] tracking-[0.04em]">{brand.name}</span>
             {/* Hidden on narrower desktops so the nav and buttons keep room. */}
@@ -91,7 +91,7 @@ export function Header({
       <div className="border-b border-line bg-cream/90 backdrop-blur-md lg:hidden">
         <div className="flex h-18 items-center justify-between gap-2 px-4">
           <a href="#top" className="flex min-w-0 items-center gap-2 min-[360px]:gap-3" aria-label={t.ui.backToTopAria}>
-            <img src="/images/logo.avif" alt="" width={40} height={40} className="size-10 rounded-full" />
+            <Image src="/images/logo.avif" alt="" width={40} height={40} className="size-10 rounded-full" />
             <span className="font-headline text-[1.7rem] leading-none tracking-[0.04em] text-char">
               {brand.name}
             </span>

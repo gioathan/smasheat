@@ -1,6 +1,6 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
+import Image from "next/image";
 import { ArrowRight, Camera } from "lucide-react";
 import { localized } from "@/content/translations";
 import { useLanguage } from "./LanguageProvider";
@@ -71,11 +71,12 @@ export function Gallery({
                 aria-label={t.ui.openPhoto(photo.caption)}
                 className="group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-2xl bg-char-muted lg:aspect-[4/3]"
               >
-                <img
+                <Image
                   src={photo.src}
                   alt={photo.alt}
-                  loading="lazy"
-                  className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  fill
+                  sizes="(min-width: 1280px) 384px, (min-width: 1024px) 31vw, 50vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <span className="absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-char/85 to-transparent px-4 pt-10 pb-3 text-left font-label text-xs font-bold tracking-[0.06em] text-white uppercase opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
                   {photo.caption}

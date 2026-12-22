@@ -1,6 +1,6 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
+import Image from "next/image";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, Menu as MenuIcon, Phone, X } from "lucide-react";
@@ -50,7 +50,7 @@ export function MobileMenu({
     >
       <div className="flex h-18 items-center justify-between border-b border-white/10 px-4">
         <a href="#top" onClick={close} className="flex items-center gap-3">
-          <img src="/images/logo.avif" alt="" width={40} height={40} className="size-10 rounded-full" />
+          <Image src="/images/logo.avif" alt="" width={40} height={40} className="size-10 rounded-full" />
           <span className="font-headline text-[1.7rem] leading-none tracking-[0.04em]">Smasheat</span>
         </a>
         <button

@@ -1,6 +1,6 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, UtensilsCrossed } from "lucide-react";
 import { localized } from "@/content/translations";
@@ -118,11 +118,12 @@ export function OurStory({
                 key={photo.src}
                 className="group relative aspect-[4/5] min-h-0 overflow-hidden rounded-2xl bg-toast sm:aspect-[390/256] lg:aspect-auto lg:h-full"
               >
-                <img
+                <Image
                   src={photo.src}
                   alt={photo.caption}
-                  loading="lazy"
-                  className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  fill
+                  sizes="(min-width: 1280px) 378px, (min-width: 1024px) 30vw, 50vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 {photo.caption && (
                   <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-char/80 to-transparent px-4 pt-10 pb-3 font-label text-xs font-bold tracking-[0.06em] text-white uppercase sm:text-sm">

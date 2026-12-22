@@ -1,6 +1,6 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
+import Image from "next/image";
 import { ArrowUp, Camera, Phone } from "lucide-react";
 import { brand } from "@/content/story";
 import { localized, localizeHours } from "@/content/translations";
@@ -38,7 +38,7 @@ export function Footer({
       <div className="mx-auto grid max-w-[1280px] gap-10 px-5 pt-16 pb-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_0.8fr] lg:px-12">
         <div>
           <a href="#top" className="flex items-center gap-3">
-            <img src="/images/logo.avif" alt="" width={48} height={48} className="size-12 rounded-lg" />
+            <Image src="/images/logo.avif" alt="" width={48} height={48} className="size-12 rounded-lg" />
             <span className="font-headline text-5xl leading-none tracking-[0.04em]">{brand.name}</span>
           </a>
           <p className="mt-4 max-w-sm leading-relaxed text-cream/70">
