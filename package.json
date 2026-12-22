@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:push": "npx supabase@3.7.0 db push --remote",
+    "db:status": "npx supabase@3.7.0 migration list --remote",
+    "db:new": "npx supabase@3.7.0 migration new"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",
